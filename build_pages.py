@@ -154,31 +154,28 @@ I["drop"] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 I["alert"] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>'
 I["leaf"] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 20A7 7 0 0 1 4 13c0-6 6-9 16-9 0 10-3 16-9 16z"/><path d="M4 20c4-4 7-6 11-8"/></svg>'
 
-# Health funds shown on the site. To add a logo later, save the file in
-# assets/img/funds/ and put its file name as the second value.
-# Funds without a logo file show their name in a matching tile.
+# Health funds shown on the site as round badges.
+# (name, logo file in assets/img/funds/, circle colour, logo width as % of circle)
+# Logos are white (or brand-adjusted) versions made to sit on the circle colour.
 FUNDS = [
-    ("HCF", "hcf.png", "More for Muscles provider"),
-    ("AAMI Health Insurance", "aami.svg", ""),
-    ("Apia Health Insurance", "", ""),
-    ("Suncorp Health Insurance", "suncorp.svg", ""),
-    ("Qantas Health Insurance", "", ""),
-    ("ING Health Insurance", "", ""),
-    ("IMAN Australian Health Plans", "", ""),
-    ("GU Health", "", ""),
-    ("Real Health Insurance", "", ""),
-    ("Australian Seniors", "", ""),
-    ("Westfund", "", ""),
+    ("HCF", "hcf.png", "#E2004F", 70),
+    ("AAMI Health Insurance", "aami.svg", "#CC0000", 66),
+    ("Apia Health Insurance", "apia.svg", "#063F7B", 46),
+    ("Suncorp Health Insurance", "suncorp.svg", "#004346", 80),
+    ("Qantas Health Insurance", "qantas.svg", "#E40000", 80),
+    ("ING Health Insurance", "ing.png", "#FF6200", 72),
+    ("IMAN Australian Health Plans", "iman.svg", "#37306B", 68),
+    ("GU Health", "guhealth.svg", "#3D6C89", 80),
+    ("Real Health Insurance", "real.png", "#6E2A7E", 76),
+    ("Australian Seniors Health Insurance", "seniors.svg", "#003767", 74),
+    ("Westfund", "westfund.svg", "#F06020", 70),
 ]
 
 
 def fund_tiles():
-    out = []
-    for name, logo, note in FUNDS:
-        inner = (f'<img src="assets/img/funds/{logo}" alt="{name}" loading="lazy">' if logo
-                 else f'<span class="fund-name">{name}</span>')
-        out.append(f'<li class="fund">{inner}{f"<small>{note}</small>" if note else ""}</li>')
-    return "\n        ".join(out)
+    return "\n        ".join(
+        f'<li class="fund" style="--c:{c};--w:{w}%" title="{n}"><img src="assets/img/funds/{f}" alt="{n}" loading="lazy"></li>'
+        for n, f, c, w in FUNDS)
 
 
 FUNDS_BLOCK = f'''
@@ -192,7 +189,7 @@ FUNDS_BLOCK = f'''
     <ul class="funds reveal">
         {fund_tiles()}
     </ul>
-    <p class="center funds-note">Don't see your fund? We accept all of them, so give us a call on <a data-phone href="tel:0870823633">08 7082 3633</a>.</p>
+    <p class="center funds-note"><strong>HCF More for Muscles provider.</strong> Don't see your fund? We accept all of them, so give us a call on <a data-phone href="tel:0870823633">08 7082 3633</a>.</p>
   </div>
 </section>
 '''

@@ -29,7 +29,7 @@ Edit **`assets/js/config.js`**. Every "Book" button uses `bookingUrl`, which is 
 
 ## Health fund logos
 
-The health funds section (Home and Services pages) is driven by the `FUNDS` list in `build_pages.py`. Save a logo in `assets/img/funds/`, put its file name next to the fund in that list, and run `python3 build_pages.py`. Funds without a logo show their name in a matching tile.
+The health funds appear as round badges (Home and Services pages), set in the `FUNDS` list in `build_pages.py`: name, logo file, circle colour and logo width. The files in `assets/img/funds/` are white (or colour-adjusted) versions of each insurer's official logo, made to sit on the circle colour. To add a fund, save a white transparent logo there, add a line to `FUNDS`, and run `python3 build_pages.py`.
 
 ## Adding photos and videos
 
