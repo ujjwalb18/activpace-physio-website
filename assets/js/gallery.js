@@ -49,7 +49,7 @@
     var m = current[idx], html = "";
     if (m.type === "image") html = '<img src="' + esc(m.src) + '" alt="' + esc(m.alt || m.caption) + '">';
     else if (m.type === "video") html = '<video src="' + esc(m.src) + '" controls autoplay playsinline' + (m.poster ? ' poster="' + esc(m.poster) + '"' : "") + "></video>";
-    else if (m.type === "vimeo") html = '<div class="embed"><iframe src="https://player.vimeo.com/video/' + esc(m.id) + '?autoplay=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="' + esc(m.caption) + '"></iframe></div>';
+    else if (m.type === "vimeo") html = '<div class="embed"><iframe src="https://player.vimeo.com/video/' + esc(m.id) + '?' + (m.hash ? 'h=' + esc(m.hash) + '&' : '') + 'autoplay=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="' + esc(m.caption) + '"></iframe></div>';
     else if (m.type === "youtube") html = '<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(m.id) + '?autoplay=1" allow="autoplay; fullscreen" allowfullscreen title="' + esc(m.caption) + '"></iframe></div>';
     lbBody.innerHTML = html;
     lbCap.textContent = m.caption || "";

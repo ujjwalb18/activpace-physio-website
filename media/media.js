@@ -13,7 +13,8 @@
    ENTRY TYPES
    { type: "image",   src: "media/images/file.jpg", caption: "...", alt: "..." }
    { type: "video",   src: "media/videos/file.mp4", poster: "media/images/thumb.jpg", caption: "..." }
-   { type: "vimeo",   id: "1163108605", caption: "..." }
+   { type: "vimeo",   id: "1163108605", hash: "d0ebee3275", caption: "..." }
+     (hash is only needed for unlisted videos: it's the h= part of the share link)
    { type: "youtube", id: "dQw4w9WgXcQ", caption: "..." }
 
    category (optional) — "clinic", "treatment", "exercise", "team", "classes"
@@ -22,6 +23,7 @@ window.MEDIA = [
   {
     type: "vimeo",
     id: "1163108605",
+    hash: "d0ebee3275",   // private-link code for unlisted Vimeo videos (the h= part of the share link)
     caption: "Inside ActivPace Physiotherapy",
     poster: "https://i.vimeocdn.com/video/2119173450-f0686246349c2e0b58fa21da46d09c11f8756cf63c6e52fab0639091ffc2493d-d_1280x720",
     category: "clinic"
