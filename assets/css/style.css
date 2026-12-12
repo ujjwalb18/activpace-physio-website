@@ -410,3 +410,4 @@ p { margin: 0 0 1em; }
 .hero .badge { background: rgba(51,26,66,.45); border-color: rgba(255,255,255,.45); backdrop-filter: blur(4px); }
 .hero .btn-outline-light { background: rgba(51,26,66,.3); backdrop-filter: blur(4px); }
 @media (max-width: 700px) { .hero::after { background: linear-gradient(180deg, rgba(51,26,66,.55), rgba(51,26,66,.4)); } }
+.funds-footnote { display: inline-block; margin-top: .4rem; font-size: .88rem; color: var(--muted); }

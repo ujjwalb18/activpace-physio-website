@@ -254,12 +254,12 @@ FUNDS_BLOCK = f'''
     <div class="section-head center reveal">
       <span class="eyebrow">Claims &amp; payments</span>
       <h2>Health funds, Medicare &amp; DVA</h2>
-      <p class="lead">All health funds accepted, with on-the-spot claiming where available. We also accept Medicare and DVA.</p>
+      <p class="lead">All health funds accepted, with on-the-spot claiming where available. We also accept Medicare* and DVA*.</p>
     </div>
     <ul class="funds reveal">
         {fund_tiles()}
     </ul>
-    <p class="center funds-note"><strong>HCF More for Muscles provider.</strong> Don't see your fund? Walk in to get a free quote.</p>
+    <p class="center funds-note"><strong>HCF More for Muscles provider.</strong> Don't see your fund? Walk in to get a free quote.<br><span class="funds-footnote">*A referral is required for Medicare and DVA patients.</span></p>
   </div>
 </section>
 '''
