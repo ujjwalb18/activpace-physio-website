@@ -259,7 +259,7 @@ FUNDS_BLOCK = f'''
     <ul class="funds reveal">
         {fund_tiles()}
     </ul>
-    <p class="center funds-note"><strong>HCF More for Muscles provider.</strong> Don't see your fund? We accept all of them, so give us a call on <a data-phone href="tel:0870823633">08 7082 3633</a>.</p>
+    <p class="center funds-note"><strong>HCF More for Muscles provider.</strong> Don't see your fund? Walk in to get a free quote.</p>
   </div>
 </section>
 '''
