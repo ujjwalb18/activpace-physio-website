@@ -378,3 +378,25 @@ p { margin: 0 0 1em; }
 .open-now.is-closed { color: #c0563f; }
 .site-footer .open-now.is-open { color: #8fd39a; }
 .site-footer .open-now.is-closed { color: #f0a38f; }
+
+/* Real logo + Ravi photos ------------------------------------------------ */
+.logo img { height: 54px; width: auto; border-radius: 0; }
+.logo-footer img { height: 58px; }
+@media (max-width: 560px) { .logo img { height: 44px; } }
+.profile-avatar { background: #f4e8fa; }
+.hero-with-photo { padding-bottom: 0; }
+.hero-with-photo .container { display: grid; grid-template-columns: 1.4fr .8fr; gap: 3rem; align-items: end; }
+.hero-with-photo .container > div { padding-bottom: 4rem; position: relative; }
+.hero-portrait { margin: 0; position: relative; justify-self: center; }
+.hero-portrait img { width: min(340px, 100%); height: auto; border-radius: 24px 24px 0 0; box-shadow: 0 -10px 40px -10px rgba(0,0,0,.35); }
+@media (max-width: 800px) {
+  .hero-with-photo .container { grid-template-columns: 1fr; gap: 1.5rem; }
+  .hero-with-photo .container > div { padding-bottom: 0; }
+  .hero-portrait img { width: min(260px, 80vw); }
+}
+
+/* Mobile menu: fully hide when closed (it was peeking above the header) */
+@media (max-width: 900px) {
+  .nav { visibility: hidden; transition: transform .3s ease, visibility 0s linear .3s; }
+  .nav.open { visibility: visible; transition: transform .3s ease, visibility 0s; }
+}

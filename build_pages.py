@@ -3,7 +3,8 @@ import hashlib
 import pathlib
 
 OUT = pathlib.Path(__file__).parent  # run: python3 build_pages.py
-LOGO = "https://img1.wsimg.com/isteam/ip/0b987574-a616-498d-b56b-0c673b8038a7/blob-279f769.png/:/rs=h:200,cg:true,m/qt=q:95"
+LOGO = "assets/img/logo.png"
+LOGO_WHITE = "assets/img/logo-white.png"
 DOMAIN = "https://activpacephysio.com.au"
 
 I = {
@@ -58,7 +59,8 @@ def head(title, desc, path):
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://i.vimeocdn.com/video/2119173450-f0686246349c2e0b58fa21da46d09c11f8756cf63c6e52fab0639091ffc2493d-d_1280x720">
 <meta name="theme-color" content="#7d46a6">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
@@ -97,8 +99,7 @@ def header(active):
 <header class="site-header">
   <div class="container">
     <a class="logo" href="index.html" aria-label="ActivPace Physiotherapy home">
-      <img src="{LOGO}" alt="ActivPace Physiotherapy logo" width="56" height="56">
-      <span>ActivPace<small>Physiotherapy</small></span>
+      <img src="{LOGO}" alt="ActivPace Physiotherapy" width="752" height="200">
     </a>
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
     <nav class="nav" id="site-nav" aria-label="Main">
@@ -136,9 +137,8 @@ FOOT = f'''</main>
   <div class="container">
     <div class="footer-grid">
       <div>
-        <a class="logo" href="index.html" style="color:#fff">
-          <img src="{LOGO}" alt="" width="56" height="56">
-          <span style="color:#fff">ActivPace<small style="color:#cdb8d6">Physiotherapy</small></span>
+        <a class="logo logo-footer" href="index.html" aria-label="ActivPace Physiotherapy home">
+          <img src="{LOGO_WHITE}" alt="ActivPace Physiotherapy" width="752" height="200" loading="lazy">
         </a>
         <p style="margin-top:1rem">Personalised physiotherapy, hands-on treatment and guided rehabilitation in Tranmere, Adelaide.</p>
         <div class="social"><a data-instagram href="#" aria-label="Instagram">{I["ig"]}</a></div>
@@ -343,7 +343,7 @@ page("index.html",
 <section class="section">
   <div class="container grid grid-2">
     <div class="profile-card reveal">
-      <div class="profile-avatar">RK</div>
+      <div class="profile-avatar"><img src="assets/img/ravi-square.jpg" alt="Ravi Kataria" width="400" height="400" loading="lazy"></div>
       <h3 style="font-size:1.7rem">Ravi Kataria</h3>
       <p class="role">Clinic Director &amp; Senior Physiotherapist</p>
       <p>With over 16 years of hands-on clinical experience, Ravi brings calm confidence, practical advice and genuine care to every appointment.</p>
@@ -398,12 +398,15 @@ page("about.html",
  "About Us | Ravi Kataria, ActivPace Physiotherapy",
  "Meet Ravi Kataria, Clinic Director and Senior Physiotherapist at ActivPace Physiotherapy in Tranmere, Adelaide, with over 16 years of clinical experience.",
  f'''
-<section class="page-hero">
+<section class="page-hero hero-with-photo">
   <div class="container">
-    <span class="eyebrow">Meet our founder and director</span>
-    <h1>Ravi Kataria</h1>
-    <p>Clinic Director and Senior Physiotherapist at ActivPace Physiotherapy.</p>
-    <div class="btn-row"><a class="btn btn-light" data-book href="#">Book an appointment with Ravi</a></div>
+    <div>
+      <span class="eyebrow">Meet our founder and director</span>
+      <h1>Ravi Kataria</h1>
+      <p>Clinic Director and Senior Physiotherapist at ActivPace Physiotherapy, with over 16 years of hands-on clinical experience.</p>
+      <div class="btn-row"><a class="btn btn-light" data-book href="#">Book an appointment with Ravi</a></div>
+    </div>
+    <figure class="hero-portrait"><img src="assets/img/ravi-portrait.jpg" alt="Ravi Kataria, Clinic Director and Senior Physiotherapist" width="640" height="800"></figure>
   </div>
 </section>
 
@@ -416,7 +419,7 @@ page("about.html",
       <p>Known for his clear communication and patient-first approach, Ravi helps people understand what is happening in their body, what needs to change, and how to move forward with confidence.</p>
     </div>
     <div class="profile-card reveal">
-      <div class="profile-avatar">RK</div>
+      <div class="profile-avatar"><img src="assets/img/ravi-square.jpg" alt="Ravi Kataria" width="400" height="400" loading="lazy"></div>
       <h3>Qualifications &amp; advanced training</h3>
       <p>Ravi holds a <strong>Master of Physiotherapy in Sports Rehabilitation</strong> and has completed advanced training in:</p>
       <ul class="check-list">{"".join(f"<li>{t}</li>" for t in training)}</ul>
