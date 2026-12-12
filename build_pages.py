@@ -25,6 +25,25 @@ NAV = [("index.html", "Home"), ("about.html", "About Us"), ("services.html", "Se
        ("sauna.html", "Infrared Sauna"), ("gallery.html", "Gallery"), ("contact.html", "Contact Us")]
 
 
+# Services: shown in the Services dropdown, on services.html and as their own pages.
+# (page file, name, one-line summary)
+SERVICES = [
+    ("service-physiotherapy-consultation.html", "Physiotherapy Consultation",
+     "A thorough assessment, a clear explanation of what's going on, and a treatment plan built around your goals."),
+    ("service-manual-therapy.html", "Manual Therapy",
+     "Hands-on techniques, including Maitland and Mulligan approaches, to ease pain and restore movement."),
+    ("service-advanced-dry-needling.html", "Advanced Dry Needling",
+     "Trigger point and advanced neuromuscular dry needling to release muscle tension, used alongside exercise and hands-on care."),
+    ("service-exercise-consultation.html", "Exercise Consultation",
+     "A personalised, progressive exercise program to build strength, mobility, balance and confidence."),
+    ("service-glad-exercise-program.html", "GLA:D Exercise Program",
+     "An evidence-informed education and exercise program for people living with hip or knee osteoarthritis."),
+    ("service-group-exercise-session.html", "Group Exercise Session",
+     "Supportive, structured group classes to help you stay active, move better and stay consistent."),
+]
+CHEVRON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
+
+
 def head(title, desc, path):
     return f'''<!DOCTYPE html>
 <html lang="en-AU">
@@ -54,8 +73,21 @@ def head(title, desc, path):
 
 
 def header(active):
-    links = "\n      ".join(
-        f'<a href="{h}"{" aria-current=\"page\"" if h == active else ""}>{t}</a>' for h, t in NAV)
+    if active.startswith("service-"):
+        active = "services.html"
+    items = []
+    for h, t in NAV:
+        cur = ' aria-current="page"' if h == active else ""
+        if h == "services.html":
+            sub = "".join(f'<li><a href="{f}">{n}</a></li>' for f, n, _ in SERVICES)
+            items.append(f'''<div class="nav-item has-dd">
+        <a href="services.html"{cur}>Services</a>
+        <button class="dd-toggle" type="button" aria-expanded="false" aria-controls="dd-services" aria-label="Show services">{CHEVRON}</button>
+        <ul class="dd" id="dd-services">{sub}<li class="dd-all"><a href="services.html">All services →</a></li></ul>
+      </div>''')
+        else:
+            items.append(f'<a href="{h}"{cur}>{t}</a>')
+    links = "\n      ".join(items)
     return f'''<div class="topbar">
   <div class="container">
     <span>All health funds accepted · No referral needed</span>
@@ -101,6 +133,9 @@ FOOT = f'''</main>
           <li>182 Glynburn Road<br>Tranmere SA 5073</li>
           <li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=182+Glynburn+Road+Tranmere+SA" target="_blank" rel="noopener">Get directions</a></li>
         </ul>
+        <div class="footer-map">
+          <iframe src="https://maps.google.com/maps?q=ActivPace%20Physiotherapy%2C%20182%20Glynburn%20Road%2C%20Tranmere%20SA%205073&amp;z=15&amp;output=embed" loading="lazy" title="Map: 182 Glynburn Road, Tranmere" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
       </div>
       <div>
         <h4>Contact</h4>
@@ -405,20 +440,8 @@ page("about.html",
 {CTA}''')
 
 # ---------------------------------------------------------------- SERVICES
-services = [
- ("Hands-on &amp; manual therapy", "Joint mobilisation and manipulation, soft tissue work and other hands-on techniques (including Maitland and Mulligan approaches) to ease pain and restore movement."),
- ("Dry needling", "Trigger point and advanced neuromuscular dry needling to release muscle tension and reduce pain, used alongside exercise and manual therapy."),
- ("Exercise rehabilitation", "Personalised, progressive exercise programs to rebuild strength, mobility, balance and confidence after injury, surgery or a flare-up."),
- ("Sports injury rehabilitation", "Assessment, treatment and a staged return-to-sport plan, drawing on a Master of Physiotherapy in Sports Rehabilitation."),
- ("Back &amp; neck pain", "Including the McKenzie Method, a structured approach to assessing and self-managing spinal pain."),
- ("Headache management", "Assessment and treatment of headaches from the neck, using the Dean Watson approach."),
- ("Shoulder rehabilitation", "Targeted rehab for shoulder pain, stiffness, rotator cuff problems and post-operative recovery."),
- ("GLA:D for hip &amp; knee osteoarthritis", "An evidence-informed group program of education and exercise to reduce pain and improve function and long-term self-management."),
- ("Group exercise classes", "Supportive, structured classes to help you stay active, move better and stay consistent."),
- ("Education &amp; self-management", "Clear explanations of your condition and practical strategies, so you stay in control between appointments."),
-]
-svc = "\n".join(f'''      <article class="service reveal"><span class="num">{i:02d}</span><div><h3>{t}</h3><p>{d}</p></div></article>'''
-               for i, (t, d) in enumerate(services, 1))
+svc = "\n".join(f'''      <a class="service service-link reveal" href="{f}"><span class="num">{i:02d}</span><div><h3>{n}</h3><p>{d}</p><span class="more">Learn more →</span></div></a>'''
+               for i, (f, n, d) in enumerate(SERVICES, 1))
 conditions = ["Lower back pain", "Neck pain", "Headaches", "Shoulder pain", "Knee pain", "Hip pain",
               "Osteoarthritis", "Sports injuries", "Sprains &amp; strains", "Post-surgery rehab",
               "Balance &amp; falls", "Work-related injuries"]
@@ -658,9 +681,6 @@ page("contact.html",
         <li><span class="icon">{I["mail"]}</span><div><strong>Email</strong><a data-email href="mailto:reception@activpacephysio.com.au">reception@activpacephysio.com.au</a></div></li>
         <li><span class="icon">{I["cal"]}</span><div><strong>Opening hours</strong>See live availability when you <a data-book href="#">book online</a>, or call us.</div></li>
       </ul>
-      <div class="map">
-        <iframe src="https://maps.google.com/maps?q=182%20Glynburn%20Road%2C%20Tranmere%20SA%205073&amp;z=15&amp;output=embed" loading="lazy" title="Map showing ActivPace Physiotherapy, 182 Glynburn Road, Tranmere" referrerpolicy="no-referrer-when-downgrade"></iframe>
-      </div>
     </div>
     <form class="form reveal" data-contact novalidate>
       <h2 style="font-size:1.8rem">Drop us a line!</h2>
@@ -686,7 +706,60 @@ page("contact.html",
     </form>
   </div>
 </section>
+
+<section class="section section-alt" id="map">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Find us</span>
+      <h2>182 Glynburn Road, Tranmere</h2>
+      <p class="lead">Easy to reach from Adelaide's eastern suburbs.</p>
+    </div>
+    <div class="big-map reveal">
+      <iframe src="https://maps.google.com/maps?q=ActivPace%20Physiotherapy%2C%20182%20Glynburn%20Road%2C%20Tranmere%20SA%205073&amp;z=16&amp;output=embed" loading="lazy" title="Map showing ActivPace Physiotherapy, 182 Glynburn Road, Tranmere SA" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+    <div class="btn-row" style="justify-content:center">
+      <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=182+Glynburn+Road+Tranmere+SA" target="_blank" rel="noopener">Get directions</a>
+      <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&amp;query=182+Glynburn+Road+Tranmere+SA+5073" target="_blank" rel="noopener">Open in Google Maps</a>
+    </div>
+  </div>
+</section>
 ''')
+
+
+# ---------------------------------------------------------------- SERVICE PAGES (coming soon)
+for f, n, d in SERVICES:
+    others = "".join(f'<li><a href="{of}">{on}</a></li>' for of, on, _ in SERVICES if of != f)
+    page(f, f"{n} | ActivPace Physiotherapy, Tranmere",
+     f"{n} at ActivPace Physiotherapy, 182 Glynburn Road, Tranmere SA. {d}",
+     f'''
+<section class="page-hero">
+  <div class="container">
+    <a class="crumb" href="services.html">← All services</a>
+    <span class="eyebrow">Services</span>
+    <h1>{n}</h1>
+    <p>{d}</p>
+    <div class="btn-row"><a class="btn btn-light" data-book href="#">Book an appointment</a></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid grid-2" style="align-items:start">
+    <div class="coming-soon reveal">
+      <span class="soon-badge">Coming soon</span>
+      <h2>More about {n} is on its way.</h2>
+      <p class="lead">We're putting together the full details for this page. In the meantime, give us a call and we'll happily answer any questions.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" data-book href="#">Book online</a>
+        <a class="btn btn-outline" data-phone data-keep href="tel:0870823633">Call 08 7082 3633</a>
+      </div>
+    </div>
+    <aside class="profile-card reveal">
+      <h3>Other services</h3>
+      <ul class="other-services">{others}</ul>
+    </aside>
+  </div>
+</section>
+{CTA}''')
 
 # ---------------------------------------------------------------- 404
 page("404.html", "Page not found | ActivPace Physiotherapy", "Page not found.", '''

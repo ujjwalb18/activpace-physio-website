@@ -37,6 +37,23 @@
     });
   }
 
+  // Services dropdown: hover opens it on desktop (CSS); the arrow button
+  // opens it for touch screens, keyboards and the mobile menu.
+  document.querySelectorAll(".has-dd").forEach(function (item) {
+    var btn = item.querySelector(".dd-toggle");
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = item.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open);
+    });
+    item.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { item.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); btn.focus(); }
+    });
+    document.addEventListener("click", function (e) {
+      if (!item.contains(e.target)) { item.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); }
+    });
+  });
+
   // Scroll reveal
   var els = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {

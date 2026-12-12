@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=4551e1d5">
+<link rel="stylesheet" href="assets/css/style.css?v=dcfb2ddf">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Physiotherapy","name":"ActivPace Physiotherapy","url":"https://activpacephysio.com.au","telephone":"+61 8 7082 3633","email":"reception@activpacephysio.com.au","address":{"@type":"PostalAddress","streetAddress":"182 Glynburn Road","addressLocality":"Tranmere","addressRegion":"SA","postalCode":"5073","addressCountry":"AU"},"sameAs":["https://www.instagram.com/activpacephysiotherapy"]}
 </script>
@@ -38,7 +38,11 @@
     <nav class="nav" id="site-nav" aria-label="Main">
       <a href="index.html">Home</a>
       <a href="about.html">About Us</a>
-      <a href="services.html" aria-current="page">Services</a>
+      <div class="nav-item has-dd">
+        <a href="services.html" aria-current="page">Services</a>
+        <button class="dd-toggle" type="button" aria-expanded="false" aria-controls="dd-services" aria-label="Show services"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <ul class="dd" id="dd-services"><li><a href="service-physiotherapy-consultation.html">Physiotherapy Consultation</a></li><li><a href="service-manual-therapy.html">Manual Therapy</a></li><li><a href="service-advanced-dry-needling.html">Advanced Dry Needling</a></li><li><a href="service-exercise-consultation.html">Exercise Consultation</a></li><li><a href="service-glad-exercise-program.html">GLA:D Exercise Program</a></li><li><a href="service-group-exercise-session.html">Group Exercise Session</a></li><li class="dd-all"><a href="services.html">All services →</a></li></ul>
+      </div>
       <a href="sauna.html">Infrared Sauna</a>
       <a href="gallery.html">Gallery</a>
       <a href="contact.html">Contact Us</a>
@@ -60,16 +64,12 @@
 <section class="section">
   <div class="container">
     <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))">
-      <article class="service reveal"><span class="num">01</span><div><h3>Hands-on &amp; manual therapy</h3><p>Joint mobilisation and manipulation, soft tissue work and other hands-on techniques (including Maitland and Mulligan approaches) to ease pain and restore movement.</p></div></article>
-      <article class="service reveal"><span class="num">02</span><div><h3>Dry needling</h3><p>Trigger point and advanced neuromuscular dry needling to release muscle tension and reduce pain, used alongside exercise and manual therapy.</p></div></article>
-      <article class="service reveal"><span class="num">03</span><div><h3>Exercise rehabilitation</h3><p>Personalised, progressive exercise programs to rebuild strength, mobility, balance and confidence after injury, surgery or a flare-up.</p></div></article>
-      <article class="service reveal"><span class="num">04</span><div><h3>Sports injury rehabilitation</h3><p>Assessment, treatment and a staged return-to-sport plan, drawing on a Master of Physiotherapy in Sports Rehabilitation.</p></div></article>
-      <article class="service reveal"><span class="num">05</span><div><h3>Back &amp; neck pain</h3><p>Including the McKenzie Method, a structured approach to assessing and self-managing spinal pain.</p></div></article>
-      <article class="service reveal"><span class="num">06</span><div><h3>Headache management</h3><p>Assessment and treatment of headaches from the neck, using the Dean Watson approach.</p></div></article>
-      <article class="service reveal"><span class="num">07</span><div><h3>Shoulder rehabilitation</h3><p>Targeted rehab for shoulder pain, stiffness, rotator cuff problems and post-operative recovery.</p></div></article>
-      <article class="service reveal"><span class="num">08</span><div><h3>GLA:D for hip &amp; knee osteoarthritis</h3><p>An evidence-informed group program of education and exercise to reduce pain and improve function and long-term self-management.</p></div></article>
-      <article class="service reveal"><span class="num">09</span><div><h3>Group exercise classes</h3><p>Supportive, structured classes to help you stay active, move better and stay consistent.</p></div></article>
-      <article class="service reveal"><span class="num">10</span><div><h3>Education &amp; self-management</h3><p>Clear explanations of your condition and practical strategies, so you stay in control between appointments.</p></div></article>
+      <a class="service service-link reveal" href="service-physiotherapy-consultation.html"><span class="num">01</span><div><h3>Physiotherapy Consultation</h3><p>A thorough assessment, a clear explanation of what's going on, and a treatment plan built around your goals.</p><span class="more">Learn more →</span></div></a>
+      <a class="service service-link reveal" href="service-manual-therapy.html"><span class="num">02</span><div><h3>Manual Therapy</h3><p>Hands-on techniques, including Maitland and Mulligan approaches, to ease pain and restore movement.</p><span class="more">Learn more →</span></div></a>
+      <a class="service service-link reveal" href="service-advanced-dry-needling.html"><span class="num">03</span><div><h3>Advanced Dry Needling</h3><p>Trigger point and advanced neuromuscular dry needling to release muscle tension, used alongside exercise and hands-on care.</p><span class="more">Learn more →</span></div></a>
+      <a class="service service-link reveal" href="service-exercise-consultation.html"><span class="num">04</span><div><h3>Exercise Consultation</h3><p>A personalised, progressive exercise program to build strength, mobility, balance and confidence.</p><span class="more">Learn more →</span></div></a>
+      <a class="service service-link reveal" href="service-glad-exercise-program.html"><span class="num">05</span><div><h3>GLA:D Exercise Program</h3><p>An evidence-informed education and exercise program for people living with hip or knee osteoarthritis.</p><span class="more">Learn more →</span></div></a>
+      <a class="service service-link reveal" href="service-group-exercise-session.html"><span class="num">06</span><div><h3>Group Exercise Session</h3><p>Supportive, structured group classes to help you stay active, move better and stay consistent.</p><span class="more">Learn more →</span></div></a>
     </div>
   </div>
 </section>
@@ -164,6 +164,9 @@
           <li>182 Glynburn Road<br>Tranmere SA 5073</li>
           <li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=182+Glynburn+Road+Tranmere+SA" target="_blank" rel="noopener">Get directions</a></li>
         </ul>
+        <div class="footer-map">
+          <iframe src="https://maps.google.com/maps?q=ActivPace%20Physiotherapy%2C%20182%20Glynburn%20Road%2C%20Tranmere%20SA%205073&amp;z=15&amp;output=embed" loading="lazy" title="Map: 182 Glynburn Road, Tranmere" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
       </div>
       <div>
         <h4>Contact</h4>
@@ -187,6 +190,6 @@
   <button class="btn btn-primary" type="button">Accept</button>
 </div>
 <script src="assets/js/config.js?v=896555a0"></script>
-<script src="assets/js/main.js?v=112f5a1e"></script>
+<script src="assets/js/main.js?v=7683c6fc"></script>
 </body>
 </html>
