@@ -225,6 +225,7 @@ I["leaf"] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 # (name, logo file in assets/img/funds/, circle colour, logo width as % of circle)
 # Logos are white (or brand-adjusted) versions made to sit on the circle colour.
 FUNDS = [
+    ("nib", "nib.svg", "#144A38", 72),
     ("HCF", "hcf.png", "#E2004F", 70),
     ("AAMI Health Insurance", "aami.svg", "#CC0000", 66),
     ("Apia Health Insurance", "apia.svg", "#063F7B", 46),
@@ -238,7 +239,6 @@ FUNDS = [
     ("Westfund", "westfund.svg", "#F06020", 70),
     ("Medicare", "medicare.svg", "#008542", 80),
     ("DVA (Department of Veterans' Affairs)", "dva.svg", "#1F3A5F", 72),
-    ("CTP motor accident claims (SA CTP Insurance Regulator)", "ctp.png", "#0F1D41", 76),
 ]
 
 
@@ -253,8 +253,8 @@ FUNDS_BLOCK = f'''
   <div class="container">
     <div class="section-head center reveal">
       <span class="eyebrow">Claims &amp; payments</span>
-      <h2>Health funds, Medicare, DVA &amp; CTP</h2>
-      <p class="lead">All health funds accepted, with on-the-spot claiming where available. We also accept Medicare, DVA and CTP motor accident claims.</p>
+      <h2>Health funds, Medicare &amp; DVA</h2>
+      <p class="lead">All health funds accepted, with on-the-spot claiming where available. We also accept Medicare and DVA.</p>
     </div>
     <ul class="funds reveal">
         {fund_tiles()}
