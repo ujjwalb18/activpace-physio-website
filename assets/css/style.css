@@ -261,11 +261,13 @@ p { margin: 0 0 1em; }
 }
 
 /* Health funds ---------------------------------------------------------- */
-.funds { list-style: none; padding: 0; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; max-width: 1000px; }
-.fund { width: 112px; height: 112px; border-radius: 50%; background: var(--c); display: grid; place-items: center; box-shadow: 0 8px 20px -12px rgba(51,26,66,.45); transition: transform .2s ease; }
-.fund:hover { transform: translateY(-3px) scale(1.04); }
-.fund img { width: var(--w); max-height: 46%; object-fit: contain; }
-@media (max-width: 560px) { .fund { width: 92px; height: 92px; } .funds { gap: .7rem; } }
+.funds { list-style: none; padding: 0; margin: 0 auto; display: grid; grid-template-columns: repeat(7, 1fr); gap: 1rem; max-width: 1120px; }
+.fund { aspect-ratio: 3 / 2; border-radius: 18px; background: var(--c); display: grid; place-items: center; position: relative; overflow: hidden; box-shadow: 0 10px 22px -14px rgba(51,26,66,.5); transition: transform .2s ease, box-shadow .2s ease; }
+.fund::after { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(255,255,255,.16), transparent 55%); pointer-events: none; }
+.fund:hover { transform: translateY(-4px); box-shadow: 0 16px 28px -14px rgba(51,26,66,.55); }
+.fund img { width: min(calc(var(--w) * 1.05), 84%); max-height: 54%; object-fit: contain; position: relative; z-index: 1; }
+@media (max-width: 1000px) { .funds { grid-template-columns: repeat(5, 1fr); } }
+@media (max-width: 700px) { .funds { grid-template-columns: repeat(3, 1fr); gap: .7rem; } .fund { border-radius: 14px; } }
 .funds-note { margin-top: 1.8rem; color: var(--muted); }
 
 /* Infrared sauna -------------------------------------------------------- */
