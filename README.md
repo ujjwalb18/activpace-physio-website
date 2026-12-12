@@ -1,6 +1,6 @@
-# Activpace Physiotherapy website
+# ActivPace Physiotherapy website
 
-The new website for **Activpace Physiotherapy**, 182 Glynburn Road, Tranmere SA, replacing the GoDaddy Website Builder site at activpacephysio.com.au.
+The new website for **ActivPace Physiotherapy**, 182 Glynburn Road, Tranmere SA, replacing the GoDaddy Website Builder site at activpacephysio.com.au.
 
 It is a plain static site (HTML, CSS and a little JavaScript) with no build step and no database, so it runs on **GitHub Pages**, **GoDaddy hosting (cPanel)**, Netlify or any other web host.
 
@@ -8,7 +8,7 @@ It is a plain static site (HTML, CSS and a little JavaScript) with no build step
 
 | File | Page |
 |---|---|
-| `index.html` | Home: background video, why Activpace, Ravi intro, gallery preview |
+| `index.html` | Home: background video, why ActivPace, Ravi intro, gallery preview |
 | `about.html` | About Ravi Kataria: bio, qualifications, how he works |
 | `services.html` | Services, conditions treated, what to expect |
 | `sauna.html` | Infrared Sauna: how it works, suitability, infrared vs traditional |

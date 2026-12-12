@@ -1,4 +1,4 @@
-"""Generates the static HTML pages for the Activpace site (shared header/footer)."""
+"""Generates the static HTML pages for the ActivPace site (shared header/footer)."""
 import pathlib
 
 OUT = pathlib.Path(__file__).parent  # run: python3 build_pages.py
@@ -44,7 +44,7 @@ def head(title, desc, path):
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <script type="application/ld+json">
-{{"@context":"https://schema.org","@type":"Physiotherapy","name":"Activpace Physiotherapy","url":"{DOMAIN}","telephone":"+61 8 7082 3633","email":"reception@activpacephysio.com.au","address":{{"@type":"PostalAddress","streetAddress":"182 Glynburn Road","addressLocality":"Tranmere","addressRegion":"SA","postalCode":"5073","addressCountry":"AU"}},"sameAs":["https://www.instagram.com/activpacephysiotherapy"]}}
+{{"@context":"https://schema.org","@type":"Physiotherapy","name":"ActivPace Physiotherapy","url":"{DOMAIN}","telephone":"+61 8 7082 3633","email":"reception@activpacephysio.com.au","address":{{"@type":"PostalAddress","streetAddress":"182 Glynburn Road","addressLocality":"Tranmere","addressRegion":"SA","postalCode":"5073","addressCountry":"AU"}},"sameAs":["https://www.instagram.com/activpacephysiotherapy"]}}
 </script>
 </head>
 <body>
@@ -63,9 +63,9 @@ def header(active):
 </div>
 <header class="site-header">
   <div class="container">
-    <a class="logo" href="index.html" aria-label="Activpace Physiotherapy home">
-      <img src="{LOGO}" alt="Activpace Physiotherapy logo" width="56" height="56">
-      <span>Activpace<small>Physiotherapy</small></span>
+    <a class="logo" href="index.html" aria-label="ActivPace Physiotherapy home">
+      <img src="{LOGO}" alt="ActivPace Physiotherapy logo" width="56" height="56">
+      <span>ActivPace<small>Physiotherapy</small></span>
     </a>
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
     <nav class="nav" id="site-nav" aria-label="Main">
@@ -85,7 +85,7 @@ FOOT = f'''</main>
       <div>
         <a class="logo" href="index.html" style="color:#fff">
           <img src="{LOGO}" alt="" width="56" height="56">
-          <span style="color:#fff">Activpace<small style="color:#cdb8d6">Physiotherapy</small></span>
+          <span style="color:#fff">ActivPace<small style="color:#cdb8d6">Physiotherapy</small></span>
         </a>
         <p style="margin-top:1rem">Personalised physiotherapy, hands-on treatment and guided rehabilitation in Tranmere, Adelaide.</p>
         <div class="social"><a data-instagram href="#" aria-label="Instagram">{I["ig"]}</a></div>
@@ -112,7 +112,7 @@ FOOT = f'''</main>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span data-year>2026</span> Activpace Physiotherapy. All rights reserved.</span>
+      <span>© <span data-year>2026</span> ActivPace Physiotherapy. All rights reserved.</span>
       <span>All health funds accepted · No referral needed</span>
     </div>
   </div>
@@ -212,8 +212,8 @@ cards = "\n".join(f'''      <article class="card reveal">
       </article>''' for ic, t, d in features)
 
 page("index.html",
- "Activpace Physiotherapy | Physio in Tranmere, Adelaide",
- "Personalised physiotherapy, hands-on treatment and guided rehabilitation at Activpace Physiotherapy, 182 Glynburn Road, Tranmere SA. All health funds accepted, no referral needed.",
+ "ActivPace Physiotherapy | Physio in Tranmere, Adelaide",
+ "Personalised physiotherapy, hands-on treatment and guided rehabilitation at ActivPace Physiotherapy, 182 Glynburn Road, Tranmere SA. All health funds accepted, no referral needed.",
  f'''
 <section class="hero">
   <div class="hero-media" aria-hidden="true">
@@ -252,7 +252,7 @@ page("index.html",
       </div>
     </div>
     <div class="media-frame reveal">
-      <img src="https://img1.wsimg.com/isteam/ip/0b987574-a616-498d-b56b-0c673b8038a7/APP.jpg/:/rs=w:1200,m" alt="Activpace Physiotherapy reception area" loading="lazy">
+      <img src="https://img1.wsimg.com/isteam/ip/0b987574-a616-498d-b56b-0c673b8038a7/APP.jpg/:/rs=w:1200,m" alt="ActivPace Physiotherapy reception area" loading="lazy">
       <span class="tag">182 Glynburn Rd, Tranmere</span>
     </div>
   </div>
@@ -261,7 +261,7 @@ page("index.html",
 <section class="section section-alt">
   <div class="container">
     <div class="section-head center reveal">
-      <span class="eyebrow">Why Activpace</span>
+      <span class="eyebrow">Why ActivPace</span>
       <h2>Physiotherapy, made personal.</h2>
     </div>
     <div class="grid grid-3">
@@ -325,14 +325,14 @@ training = ["Trigger point dry needling", "Advanced neuromuscular dry needling",
             "Headache management (Dean Watson)", "Shoulder rehabilitation", "Maitland mobilisation concept",
             "The Mulligan Concept", "Hands-on manual therapy", "GLA:D exercise program"]
 page("about.html",
- "About Us | Ravi Kataria, Activpace Physiotherapy",
- "Meet Ravi Kataria, Clinic Director and Senior Physiotherapist at Activpace Physiotherapy in Tranmere, Adelaide, with over 16 years of clinical experience.",
+ "About Us | Ravi Kataria, ActivPace Physiotherapy",
+ "Meet Ravi Kataria, Clinic Director and Senior Physiotherapist at ActivPace Physiotherapy in Tranmere, Adelaide, with over 16 years of clinical experience.",
  f'''
 <section class="page-hero">
   <div class="container">
     <span class="eyebrow">Meet our founder and director</span>
     <h1>Ravi Kataria</h1>
-    <p>Clinic Director and Senior Physiotherapist at Activpace Physiotherapy.</p>
+    <p>Clinic Director and Senior Physiotherapist at ActivPace Physiotherapy.</p>
     <div class="btn-row"><a class="btn btn-light" data-book href="#">Book an appointment with Ravi</a></div>
   </div>
 </section>
@@ -410,8 +410,8 @@ conditions = ["Lower back pain", "Neck pain", "Headaches", "Shoulder pain", "Kne
               "Osteoarthritis", "Sports injuries", "Sprains &amp; strains", "Post-surgery rehab",
               "Balance &amp; falls", "Work-related injuries"]
 page("services.html",
- "Physiotherapy Services | Activpace Physiotherapy, Tranmere",
- "Explore physiotherapy services at Activpace: manual therapy, dry needling, exercise rehabilitation, sports injuries, headaches, shoulder rehab and GLA:D classes.",
+ "Physiotherapy Services | ActivPace Physiotherapy, Tranmere",
+ "Explore physiotherapy services at ActivPace: manual therapy, dry needling, exercise rehabilitation, sports injuries, headaches, shoulder rehab and GLA:D classes.",
  f'''
 <section class="page-hero">
   <div class="container">
@@ -596,8 +596,8 @@ page("sauna.html",
 
 # ---------------------------------------------------------------- GALLERY
 page("gallery.html",
- "Gallery | Activpace Physiotherapy",
- "Photos and videos from Activpace Physiotherapy in Tranmere: our clinic, classes and rehabilitation exercises.",
+ "Gallery | ActivPace Physiotherapy",
+ "Photos and videos from ActivPace Physiotherapy in Tranmere: our clinic, classes and rehabilitation exercises.",
  '''
 <section class="page-hero">
   <div class="container">
@@ -621,8 +621,8 @@ page("gallery.html",
 
 # ---------------------------------------------------------------- CONTACT
 page("contact.html",
- "Contact Us | Activpace Physiotherapy, Tranmere SA",
- "Contact Activpace Physiotherapy at 182 Glynburn Road, Tranmere SA. Call 08 7082 3633, email reception@activpacephysio.com.au or book online.",
+ "Contact Us | ActivPace Physiotherapy, Tranmere SA",
+ "Contact ActivPace Physiotherapy at 182 Glynburn Road, Tranmere SA. Call 08 7082 3633, email reception@activpacephysio.com.au or book online.",
  f'''
 <section class="page-hero">
   <div class="container">
@@ -646,7 +646,7 @@ page("contact.html",
         <li><span class="icon">{I["cal"]}</span><div><strong>Opening hours</strong>See live availability when you <a data-book href="#">book online</a>, or call us.</div></li>
       </ul>
       <div class="map">
-        <iframe src="https://maps.google.com/maps?q=182%20Glynburn%20Road%2C%20Tranmere%20SA%205073&amp;z=15&amp;output=embed" loading="lazy" title="Map showing Activpace Physiotherapy, 182 Glynburn Road, Tranmere" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <iframe src="https://maps.google.com/maps?q=182%20Glynburn%20Road%2C%20Tranmere%20SA%205073&amp;z=15&amp;output=embed" loading="lazy" title="Map showing ActivPace Physiotherapy, 182 Glynburn Road, Tranmere" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
     </div>
     <form class="form reveal" data-contact novalidate>
@@ -676,7 +676,7 @@ page("contact.html",
 ''')
 
 # ---------------------------------------------------------------- 404
-page("404.html", "Page not found | Activpace Physiotherapy", "Page not found.", '''
+page("404.html", "Page not found | ActivPace Physiotherapy", "Page not found.", '''
 <section class="page-hero" style="padding:7rem 0">
   <div class="container">
     <span class="eyebrow">404</span>

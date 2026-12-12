@@ -22,7 +22,7 @@ window.MEDIA = [
   {
     type: "vimeo",
     id: "1163108605",
-    caption: "Inside Activpace Physiotherapy",
+    caption: "Inside ActivPace Physiotherapy",
     poster: "https://i.vimeocdn.com/video/2119173450-f0686246349c2e0b58fa21da46d09c11f8756cf63c6e52fab0639091ffc2493d-d_1280x720",
     category: "clinic"
   },
@@ -31,7 +31,7 @@ window.MEDIA = [
     // Currently loaded from the GoDaddy site. Copy the original photo into
     // media/images/reception.jpg and change this to "media/images/reception.jpg"
     src: "https://img1.wsimg.com/isteam/ip/0b987574-a616-498d-b56b-0c673b8038a7/APP.jpg/:/rs=w:1200,m",
-    alt: "Activpace Physiotherapy reception area with green chairs and timber floors",
+    alt: "ActivPace Physiotherapy reception area with green chairs and timber floors",
     caption: "Our reception, 182 Glynburn Road, Tranmere",
     category: "clinic"
   }

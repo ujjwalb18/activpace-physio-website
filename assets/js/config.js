@@ -2,7 +2,7 @@
    SITE SETTINGS — edit this file to update details used across every page.
    ========================================================================== */
 window.SITE = {
-  name: "Activpace Physiotherapy",
+  name: "ActivPace Physiotherapy",
 
   // Online booking (Nookal). Every "Book" button on the site uses this link.
   bookingUrl: "https://book.nookal.com/bookings/book/cb7dCb2a-A5B9-8486-E4f6-2467e5Fe2A59/location",

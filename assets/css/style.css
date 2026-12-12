@@ -1,9 +1,9 @@
 /* ==========================================================================
-   Activpace Physiotherapy — main stylesheet
+   ActivPace Physiotherapy — main stylesheet
    Brand colours live in :root — change them here and the whole site follows.
    ========================================================================== */
 :root {
-  --brand: #b47fc5;          /* Activpace purple (from current site) */
+  --brand: #b47fc5;          /* ActivPace purple (from current site) */
   --brand-dark: #6d3f80;
   --brand-ink: #2e1a37;      /* deep plum for headings */
   --sage: #7c9a7e;           /* green accent (clinic chairs) */

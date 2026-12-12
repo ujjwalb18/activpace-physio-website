@@ -1,4 +1,4 @@
-/* Activpace Physiotherapy — shared site behaviour */
+/* ActivPace Physiotherapy — shared site behaviour */
 (function () {
   "use strict";
   var S = window.SITE || {};
