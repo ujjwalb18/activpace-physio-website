@@ -21,7 +21,7 @@ I = {
 }
 
 NAV = [("index.html", "Home"), ("about.html", "About Us"), ("services.html", "Services"),
-       ("gallery.html", "Gallery"), ("contact.html", "Contact Us")]
+       ("sauna.html", "Infrared Sauna"), ("gallery.html", "Gallery"), ("contact.html", "Contact Us")]
 
 
 def head(title, desc, path):
@@ -149,6 +149,54 @@ CTA = '''
 </section>
 '''
 
+I["sun"] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
+I["drop"] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.7s6.5 7 6.5 11.8a6.5 6.5 0 0 1-13 0C5.5 9.7 12 2.7 12 2.7z"/></svg>'
+I["alert"] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>'
+I["leaf"] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 20A7 7 0 0 1 4 13c0-6 6-9 16-9 0 10-3 16-9 16z"/><path d="M4 20c4-4 7-6 11-8"/></svg>'
+
+# Health funds shown on the site. To add a logo later, save the file in
+# assets/img/funds/ and put its file name as the second value.
+# Funds without a logo file show their name in a matching tile.
+FUNDS = [
+    ("HCF", "hcf.png", "More for Muscles provider"),
+    ("AAMI Health Insurance", "aami.svg", ""),
+    ("Apia Health Insurance", "", ""),
+    ("Suncorp Health Insurance", "suncorp.svg", ""),
+    ("Qantas Health Insurance", "", ""),
+    ("ING Health Insurance", "", ""),
+    ("IMAN Australian Health Plans", "", ""),
+    ("GU Health", "", ""),
+    ("Real Health Insurance", "", ""),
+    ("Australian Seniors", "", ""),
+    ("Westfund", "", ""),
+]
+
+
+def fund_tiles():
+    out = []
+    for name, logo, note in FUNDS:
+        inner = (f'<img src="assets/img/funds/{logo}" alt="{name}" loading="lazy">' if logo
+                 else f'<span class="fund-name">{name}</span>')
+        out.append(f'<li class="fund">{inner}{f"<small>{note}</small>" if note else ""}</li>')
+    return "\n        ".join(out)
+
+
+FUNDS_BLOCK = f'''
+<section class="section section-alt" id="health-funds">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Health funds</span>
+      <h2>All health funds accepted</h2>
+      <p class="lead">Claim on the spot (where available). No referral needed, just bring your health fund card.</p>
+    </div>
+    <ul class="funds reveal">
+        {fund_tiles()}
+    </ul>
+    <p class="center funds-note">Don't see your fund? We accept all of them, so give us a call on <a data-phone href="tel:0870823633">08 7082 3633</a>.</p>
+  </div>
+</section>
+'''
+
 GALLERY_JS = '<script src="media/media.js"></script>\n<script src="assets/js/gallery.js"></script>\n'
 
 # ---------------------------------------------------------------- HOME
@@ -248,6 +296,20 @@ page("index.html",
   </div>
 </section>
 
+<section class="section">
+  <div class="container">
+    <div class="sauna-teaser reveal">
+      <div class="sauna-teaser-text">
+        <span class="eyebrow">New at ActivPace</span>
+        <h2>Infrared Sauna</h2>
+        <p>Make time to unwind. Explore infrared sauna sessions at ActivPace Physio and add a dedicated moment of relaxation to your exercise and wellbeing routine.</p>
+        <div class="btn-row"><a class="btn btn-light" href="sauna.html">More info on the Infrared Sauna →</a></div>
+      </div>
+      <div class="sauna-glow" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+{FUNDS_BLOCK}
 <section class="section section-sage">
   <div class="container">
     <div class="section-head center reveal">
@@ -396,7 +458,144 @@ page("services.html",
     </div>
   </div>
 </section>
+{FUNDS_BLOCK}
 {CTA}''')
+
+
+# ---------------------------------------------------------------- INFRARED SAUNA
+SAUNA_CTA = '''
+<section class="section">
+  <div class="container">
+    <div class="cta-band cta-warm reveal">
+      <div>
+        <h2>Interested in the infrared sauna?</h2>
+        <p>Call us to book your session at ActivPace Physio, 182 Glynburn Road, Tranmere.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-light" data-phone data-keep href="tel:0870823633">Call 08 7082 3633 to book →</a>
+      </div>
+    </div>
+  </div>
+</section>
+'''
+
+page("sauna.html",
+ "Infrared Sauna | ActivPace Physiotherapy, Tranmere",
+ "Infrared sauna sessions at ActivPace Physio in Tranmere, Adelaide. A dedicated space to slow down and relax alongside your exercise and wellbeing routine. Call 08 7082 3633 to book.",
+ f'''
+<section class="page-hero sauna-hero">
+  <div class="container">
+    <span class="eyebrow">Infrared Sauna</span>
+    <h1>Make time to unwind.</h1>
+    <p>Whether you're keeping active, working towards your fitness goals or simply looking for a moment to yourself, our infrared sauna offers a dedicated space to slow down and relax.</p>
+    <div class="btn-row">
+      <a class="btn btn-light" data-phone data-keep href="tel:0870823633">Call 08 7082 3633 to book</a>
+      <a class="btn btn-outline-light" href="#how-it-works">How it works</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid grid-2">
+    <div class="reveal">
+      <span class="eyebrow">Your wellbeing, your way</span>
+      <h2>Another way to look after yourself.</h2>
+      <p class="lead">At ActivPace Physio, we believe looking after yourself is about finding an approach that fits your individual needs.</p>
+      <p>Our infrared sauna offers another way to build relaxation into your exercise and wellbeing routine, alongside appropriate movement, rest and recovery.</p>
+    </div>
+    <div class="sauna-visual reveal" aria-hidden="true">
+      <div class="sauna-rays"></div>
+      <span class="tag">Infrared sauna · Tranmere</span>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="how-it-works">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">The basics</span>
+      <h2>How does an infrared sauna work?</h2>
+      <p class="lead">Infrared saunas use infrared emitters to warm your body directly, rather than heating the air around you like a traditional sauna heater.</p>
+    </div>
+    <div class="grid grid-3">
+      <article class="card reveal"><div class="icon">{I["sun"]}</div><h3>Direct, gentle heat</h3><p>Infrared emitters deliver radiant heat that warms your body itself, not just the surrounding air.</p></article>
+      <article class="card reveal"><div class="icon">{I["drop"]}</div><h3>Your body responds</h3><p>As your body warms, you may begin to sweat and feel your heart rate increase as it responds to the heat.</p></article>
+      <article class="card reveal"><div class="icon">{I["leaf"]}</div><h3>A lower air temperature</h3><p>Infrared saunas generally run at lower air temperatures than traditional saunas, which some people find more comfortable while still enjoying a deep sweat.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid grid-2" style="align-items:start">
+    <div class="reveal">
+      <span class="eyebrow">Fitting it in</span>
+      <h2>How could it fit into your routine?</h2>
+      <p>Think of an infrared sauna session as a dedicated period of relaxation alongside your usual exercise and wellbeing habits.</p>
+      <p>If you're seeing us to manage an injury or musculoskeletal condition, sauna use is an <strong>optional addition, not a substitute</strong> for your prescribed rehabilitation program. Your physio can talk you through how it might sit alongside your plan.</p>
+    </div>
+    <aside class="note-card reveal">
+      <h3>An honest note</h3>
+      <p>Evidence for specific benefits such as faster muscle recovery or reduced pain is still limited, so we don't promise these outcomes. We offer the sauna as a space to relax, and we'll always be upfront about what it can and can't do.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="section section-sage">
+  <div class="container">
+    <div class="safety reveal">
+      <div class="safety-icon">{I["alert"]}</div>
+      <div>
+        <span class="eyebrow">Before you book</span>
+        <h2>Is an infrared sauna suitable for everyone?</h2>
+        <p>Sauna use exposes your body to heat and can affect hydration, heart rate and blood pressure, so it may not be suitable for everyone.</p>
+        <p><strong>Please seek advice from your healthcare professional before using an infrared sauna if you:</strong></p>
+        <ul class="check-list warn-list">
+          <li>are pregnant</li>
+          <li>have a cardiovascular condition</li>
+          <li>have difficulty regulating your body temperature</li>
+          <li>take medication that may affect how your body responds to heat</li>
+        </ul>
+        <p style="margin:0">Always follow the safety instructions, and leave the sauna straight away if you feel dizzy, faint or unwell.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Infrared vs traditional</span>
+      <h2>How is it different from a traditional sauna?</h2>
+      <p class="lead">The main difference is how each sauna produces heat.</p>
+    </div>
+    <div class="compare reveal" role="table" aria-label="Infrared sauna compared with traditional sauna">
+      <div class="compare-row compare-head" role="row">
+        <span role="columnheader"></span><span role="columnheader">Infrared sauna</span><span role="columnheader">Traditional sauna</span>
+      </div>
+      <div class="compare-row" role="row">
+        <span role="rowheader">How it heats</span>
+        <span role="cell">Infrared heaters warm your body directly, rather than relying mainly on heating the air</span>
+        <span role="cell">A heater, often with heated rocks, warms the air around you</span>
+      </div>
+      <div class="compare-row" role="row">
+        <span role="rowheader">Air temperature</span>
+        <span role="cell">Generally lower, which some people find more comfortable</span>
+        <span role="cell">Generally higher</span>
+      </div>
+      <div class="compare-row" role="row">
+        <span role="rowheader">Steam</span>
+        <span role="cell">Dry heat</span>
+        <span role="cell">Water may be poured over the rocks to create steam</span>
+      </div>
+      <div class="compare-row" role="row">
+        <span role="rowheader">What your body does</span>
+        <span role="cell" class="span-2">Both expose your body to heat and can cause sweating, an increased heart rate and fluid loss</span>
+      </div>
+    </div>
+    <p class="center lead" style="margin-top:2rem">Neither type is automatically better for everyone. The right choice depends on your preferences, your health and how well you tolerate heat.</p>
+  </div>
+</section>
+{SAUNA_CTA}''')
 
 # ---------------------------------------------------------------- GALLERY
 page("gallery.html",
