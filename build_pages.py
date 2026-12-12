@@ -198,8 +198,11 @@ FOOT = f'''</main>
 </footer>
 <a class="btn btn-primary mobile-book" data-book href="#">{I["cal"].replace('<svg', '<svg width="18" height="18"')} Book an appointment</a>
 <div class="cookie" role="region" aria-label="Cookie notice">
-  <p>This website uses cookies to understand site traffic and improve your experience.</p>
-  <button class="btn btn-primary" type="button">Accept</button>
+  <p>We use analytics cookies to understand how people use our website, so we can improve it. No personal details are collected.</p>
+  <div class="cookie-actions">
+    <button class="btn btn-primary" type="button" data-consent="yes">Accept</button>
+    <button class="btn btn-outline" type="button" data-consent="no">Decline</button>
+  </div>
 </div>
 <script src="assets/js/config.js"></script>
 <script src="assets/js/main.js"></script>

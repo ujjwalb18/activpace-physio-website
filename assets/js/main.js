@@ -94,17 +94,52 @@
     els.forEach(function (el) { el.classList.add("in"); });
   }
 
-  // Cookie notice (only shown once per browser)
+  // Analytics (Google Analytics 4), loaded only with the visitor's consent
+  var consent = null;
+  try { consent = localStorage.getItem("ap-cookie-consent"); } catch (e) {}
+  function loadAnalytics() {
+    if (!S.gaMeasurementId || window.gtag) return;
+    var tag = document.createElement("script");
+    tag.async = true;
+    tag.src = "https://www.googletagmanager.com/gtag/js?id=" + S.gaMeasurementId;
+    document.head.appendChild(tag);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", S.gaMeasurementId, { anonymize_ip: true });
+  }
+  window.track = function (name, params) {
+    if (window.gtag) window.gtag("event", name, params || {});
+  };
+  if (consent === "yes") loadAnalytics();
+
+  // Cookie notice: shown until the visitor chooses
   var cookie = document.querySelector(".cookie");
   if (cookie) {
-    var seen = false;
-    try { seen = localStorage.getItem("ap-cookie-ok") === "1"; } catch (e) {}
-    if (!seen) cookie.classList.add("show");
-    cookie.querySelector("button").addEventListener("click", function () {
-      try { localStorage.setItem("ap-cookie-ok", "1"); } catch (e) {}
-      cookie.classList.remove("show");
+    if (!consent) cookie.classList.add("show");
+    cookie.querySelectorAll("[data-consent]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var v = b.getAttribute("data-consent");
+        try { localStorage.setItem("ap-cookie-consent", v); } catch (e) {}
+        cookie.classList.remove("show");
+        if (v === "yes") loadAnalytics();
+      });
     });
   }
+
+  // Click tracking: bookings, calls, emails, Instagram, directions, downloads
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a");
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    var where = { link_text: (a.textContent || "").trim().slice(0, 60), page: location.pathname };
+    if (a.hasAttribute("data-book")) track("book_online_click", where);
+    else if (href.indexOf("tel:") === 0) track("phone_click", where);
+    else if (href.indexOf("mailto:") === 0) track("email_click", where);
+    else if (a.hasAttribute("data-instagram") || href.indexOf("instagram.com") > -1) track("instagram_click", where);
+    else if (href.indexOf("google.com/maps") > -1) track("directions_click", where);
+    else if (href.indexOf("downloads/") > -1) track("file_download_click", { file: href.split("/").pop(), page: location.pathname });
+  });
 
   // Contact / callback form
   document.querySelectorAll("form[data-contact]").forEach(function (form) {
@@ -112,6 +147,7 @@
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
       if (form.querySelector(".hp input").value) return; // spam honeypot
+      track("contact_form_submit", { reason: (form.querySelector("[name=reason]") || {}).value || "", page: location.pathname });
       var data = new FormData(form);
       data.delete("website");
 

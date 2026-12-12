@@ -52,6 +52,23 @@ By default, the form opens the visitor's email app with their message filled in.
 1. Create a free form at https://formspree.io and set it to send to reception@activpacephysio.com.au.
 2. Paste the endpoint (e.g. `https://formspree.io/f/abcdwxyz`) into `formEndpoint` in `assets/js/config.js`.
 
+## Analytics (Google Analytics 4)
+
+1. Go to https://analytics.google.com, create a property for the website and add a **Web** data stream.
+2. Copy the Measurement ID (`G-XXXXXXXXXX`) into `gaMeasurementId` in `assets/js/config.js`.
+
+Visitors are only tracked after they click **Accept** on the cookie notice. Besides page views, the site sends these events (GA4 → Reports → Engagement → Events):
+
+| Event | When |
+|---|---|
+| `book_online_click` | Any "Book" button (Nookal) |
+| `phone_click` | Tapping the phone number |
+| `email_click` | Clicking the email address |
+| `instagram_click` | Clicking Instagram |
+| `directions_click` | Get directions / Open in Google Maps |
+| `file_download_click` | Downloading the GLA:D flyer |
+| `contact_form_submit` | Sending the contact form |
+
 ## Deploying
 
 ### Option A: GitHub Pages (free)

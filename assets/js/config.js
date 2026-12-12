@@ -18,5 +18,10 @@ window.SITE = {
   // To receive submissions straight to your inbox, create a free form at
   // https://formspree.io, then paste its endpoint here, e.g.
   // "https://formspree.io/f/abcdwxyz"
-  formEndpoint: ""
+  formEndpoint: "",
+
+  // Google Analytics 4. Paste your Measurement ID (looks like "G-ABC123XYZ").
+  // Leave empty to turn analytics off. Visitors are only tracked after they
+  // click "Accept" on the cookie notice.
+  gaMeasurementId: ""
 };

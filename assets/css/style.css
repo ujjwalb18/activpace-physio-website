@@ -428,3 +428,4 @@ p { margin: 0 0 1em; }
 .gstat strong { display: block; font-family: var(--font-head); font-size: 1.9rem; color: var(--brand-dark); line-height: 1.2; }
 .gstat strong small { font-family: var(--font-body); font-size: .8rem; font-weight: 600; color: var(--muted); margin-left: .2rem; }
 .gstat span { display: block; margin-top: .5rem; font-weight: 600; color: var(--brand-ink); }
+.cookie-actions { display: flex; gap: .6rem; }
