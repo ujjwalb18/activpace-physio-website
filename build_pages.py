@@ -1,4 +1,5 @@
 """Generates the static HTML pages for the ActivPace site (shared header/footer)."""
+import hashlib
 import pathlib
 
 OUT = pathlib.Path(__file__).parent  # run: python3 build_pages.py
@@ -127,8 +128,17 @@ FOOT = f'''</main>
 '''
 
 
+def bust(html):
+    """Add ?v=<content hash> to local CSS/JS links so browsers load fresh files after each update."""
+    for asset in ("assets/css/style.css", "assets/js/config.js", "assets/js/main.js",
+                  "media/media.js", "assets/js/gallery.js"):
+        v = hashlib.md5((OUT / asset).read_bytes()).hexdigest()[:8]
+        html = html.replace(f'"{asset}"', f'"{asset}?v={v}"')
+    return html
+
+
 def page(path, title, desc, body, extra_js=""):
-    html = head(title, desc, path) + header(path) + body + FOOT + extra_js + "</body>\n</html>\n"
+    html = bust(head(title, desc, path) + header(path) + body + FOOT + extra_js + "</body>\n</html>\n")
     (OUT / path).write_text(html, encoding="utf-8")
 
 
@@ -169,12 +179,15 @@ FUNDS = [
     ("Real Health Insurance", "real.png", "#6E2A7E", 76),
     ("Australian Seniors Health Insurance", "seniors.svg", "#003767", 74),
     ("Westfund", "westfund.svg", "#F06020", 70),
+    ("Medicare", "medicare.svg", "#008542", 80),
+    ("DVA (Department of Veterans' Affairs)", "dva.svg", "#1F3A5F", 72),
+    ("CTP motor accident claims (SA CTP Insurance Regulator)", "ctp.png", "#0F1D41", 76),
 ]
 
 
 def fund_tiles():
     return "\n        ".join(
-        f'<li class="fund" style="--c:{c};--w:{w}%" title="{n}"><img src="assets/img/funds/{f}" alt="{n}" loading="lazy"></li>'
+        f'<li class="fund" style="--c:{c};--w:{w}%" title="{n}"><img src="assets/img/funds/{f}?v={hashlib.md5((OUT / 'assets/img/funds' / f).read_bytes()).hexdigest()[:8]}" alt="{n}" loading="lazy"></li>'
         for n, f, c, w in FUNDS)
 
 
@@ -182,9 +195,9 @@ FUNDS_BLOCK = f'''
 <section class="section section-alt" id="health-funds">
   <div class="container">
     <div class="section-head center reveal">
-      <span class="eyebrow">Health funds</span>
-      <h2>All health funds accepted</h2>
-      <p class="lead">Claim on the spot (where available). No referral needed, just bring your health fund card.</p>
+      <span class="eyebrow">Claims &amp; payments</span>
+      <h2>Health funds, Medicare, DVA &amp; CTP</h2>
+      <p class="lead">All health funds accepted, with on-the-spot claiming where available. We also accept Medicare, DVA and CTP motor accident claims.</p>
     </div>
     <ul class="funds reveal">
         {fund_tiles()}
