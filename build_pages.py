@@ -240,6 +240,7 @@ CTA = '''
 I["sun"] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
 I["drop"] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.7s6.5 7 6.5 11.8a6.5 6.5 0 0 1-13 0C5.5 9.7 12 2.7 12 2.7z"/></svg>'
 I["alert"] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>'
+I["download"] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>'
 I["leaf"] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 20A7 7 0 0 1 4 13c0-6 6-9 16-9 0 10-3 16-9 16z"/><path d="M4 20c4-4 7-6 11-8"/></svg>'
 
 # Health funds shown on the site as round badges.
@@ -772,9 +773,105 @@ page("contact.html",
 ''')
 
 
+
+# ---------------------------------------------------------------- GLA:D PAGE CONTENT
+# Sources: GLA:D Australia flyer (downloads/GLAD-Australia-flyer.pdf) and
+# https://gladaustralia.com.au/faq-for-people-with-oa/
+GLAD_BODY = f'''
+<section class="section">
+  <div class="container grid grid-2" style="align-items:start">
+    <div class="reveal">
+      <span class="eyebrow">What is GLA:D®?</span>
+      <h2>Best first treatment for hip and knee osteoarthritis.</h2>
+      <p class="lead">GLA:D® (Good Life with osteoArthritis: Denmark) is an education and exercise program for people with hip or knee osteoarthritis (OA) symptoms.</p>
+      <p>It was developed by researchers in Denmark and brought to Australia in 2016. GLA:D® Australia is a not-for-profit initiative led by La Trobe University, which trains physiotherapists to run the program in their own clinics.</p>
+      <p>At ActivPace, the program is run by Ravi Kataria, who has completed GLA:D® training. The exercises are tailored to you, and the skills you learn carry over into everyday life, so you can keep managing your OA long after the program ends.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" data-book href="#">Book your GLA:D® assessment</a>
+        <a class="btn btn-outline" href="downloads/GLAD-Australia-flyer.pdf" download>Download the flyer (PDF)</a>
+      </div>
+    </div>
+    <a class="flyer-card reveal" href="downloads/GLAD-Australia-flyer.pdf" download aria-label="Download the GLA:D Australia flyer (PDF, 1.9 MB)">
+      <img src="assets/img/glad-flyer-preview.jpg" alt="Preview of the GLA:D Australia flyer" width="497" height="702" loading="lazy">
+      <span class="flyer-cta">{I["download"].replace('<svg', '<svg width="18" height="18"')} Download flyer · PDF, 1.9 MB</span>
+    </a>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">The program</span>
+      <h2>What does GLA:D® involve?</h2>
+      <p class="lead">An assessment, two education sessions and six weeks of group exercise, followed by a review at three months.</p>
+    </div>
+    <div class="glad-steps">
+      <article class="card reveal"><span class="step-num">1</span><h3>Initial assessment</h3><p>We explain the program and measure your current functional ability, so we can tailor the exercises to you.</p></article>
+      <article class="card reveal"><span class="step-num">2</span><h3>2 education sessions</h3><p>Learn about OA, its risk factors, treatment options and self-management strategies, with time to ask questions.</p></article>
+      <article class="card reveal"><span class="step-num">3</span><h3>12 group exercise sessions</h3><p>Twice a week for six weeks, about 60 minutes each, in small groups. Ten exercises plus a warm-up and cool-down to build strength, joint control and confidence.</p></article>
+      <article class="card reveal"><span class="step-num">4</span><h3>3-month review</h3><p>We check your progress and goals and re-measure your function. You can keep doing the exercises at home whenever you need them.</p></article>
+    </div>
+    <p class="center glad-note reveal">GLA:D® Australia also asks participants to complete short questionnaires when they register and again at 3 and 12 months, to track changes in pain, function, quality of life and medication use.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">The results</span>
+      <h2>What GLA:D® Australia participants report</h2>
+      <p class="lead">Average results 12 months after the program, from the GLA:D® Australia Annual Report 2023.</p>
+    </div>
+    <div class="glad-stats reveal">
+      <div class="gstat"><strong>23%<small>hip</small> · 31%<small>knee</small></strong><span>less pain</span></div>
+      <div class="gstat"><strong>24%<small>hip</small> · 38%<small>knee</small></strong><span>better quality of life</span></div>
+      <div class="gstat"><strong>46%<small>hip</small> · 50%<small>knee</small></strong><span>less pain medication</span></div>
+    </div>
+    <p class="center glad-note reveal">Fewer people wanted surgery after completing the program. Studies in Scandinavia also found that people who did GLA:D® before a knee replacement recovered more quickly, with similar results before hip replacement. Everyone's results are different.</p>
+  </div>
+</section>
+
+<section class="section section-sage">
+  <div class="container grid grid-2" style="align-items:start">
+    <div class="reveal">
+      <span class="eyebrow">Is it right for me?</span>
+      <h2>Who can join?</h2>
+      <p>GLA:D® is for anyone with hip and/or knee pain or osteoarthritis symptoms, whatever the severity: mild, moderate or severe. It has helped people of all ages.</p>
+      <p>It may not be the best fit if your pain has another cause (such as inflammatory joint disease, a past leg fracture, a tumour, or a soft tissue or connective tissue problem), or if other symptoms like widespread chronic pain are more pronounced than your OA. Parts of the program may still help, and we'll talk through your best options at your assessment.</p>
+      <p style="margin:0">Some mild pain during or after a session, for up to 24 hours, is normal, especially at the start.</p>
+    </div>
+    <div class="profile-card reveal">
+      <h3>Cost &amp; claiming</h3>
+      <ul class="check-list">
+        <li>No doctor's referral is needed to join GLA:D®.</li>
+        <li>Private health insurance may help with the cost. Check your cover with your insurer.</li>
+        <li>Eligible patients may be able to use Medicare for assessments (an EPC referral from your GP is required).</li>
+        <li>Call us on <a data-phone href="tel:0870823633">08 7082 3633</a> for current program pricing.</li>
+      </ul>
+      <p style="margin:1rem 0 0;color:var(--muted);font-size:.92rem">More answers in the <a href="https://gladaustralia.com.au/faq-for-people-with-oa/" target="_blank" rel="noopener">GLA:D® Australia FAQ</a>.</p>
+    </div>
+  </div>
+</section>
+{CTA}'''
+
 # ---------------------------------------------------------------- SERVICE PAGES (coming soon)
 for f, n, d in SERVICES:
     others = "".join(f'<li><a href="{of}">{on}</a></li>' for of, on, _ in SERVICES if of != f)
+    if f == "service-glad-exercise-program.html":
+        page(f, "GLA:D® Exercise Program for Hip & Knee OA | ActivPace Physiotherapy, Tranmere",
+             "GLA:D® education and exercise program for hip and knee osteoarthritis at ActivPace Physiotherapy, Tranmere SA. No referral needed. Download the flyer.",
+             f'''
+<section class="page-hero">
+  <div class="container">
+    <a class="crumb" href="services.html">← All services</a>
+    <span class="eyebrow">Services</span>
+    <h1>GLA:D® Exercise Program</h1>
+    <p>{d}</p>
+    <div class="btn-row"><a class="btn btn-light" data-book href="#">Book an appointment</a><a class="btn btn-outline-light" href="downloads/GLAD-Australia-flyer.pdf" download>Download the flyer</a></div>
+  </div>
+</section>
+''' + GLAD_BODY)
+        continue
     page(f, f"{n} | ActivPace Physiotherapy, Tranmere",
      f"{n} at ActivPace Physiotherapy, 182 Glynburn Road, Tranmere SA. {d}",
      f'''

@@ -411,3 +411,20 @@ p { margin: 0 0 1em; }
 .hero .btn-outline-light { background: rgba(51,26,66,.3); backdrop-filter: blur(4px); }
 @media (max-width: 700px) { .hero::after { background: linear-gradient(180deg, rgba(51,26,66,.55), rgba(51,26,66,.4)); } }
 .funds-footnote { display: inline-block; margin-top: .4rem; font-size: .88rem; color: var(--muted); }
+
+/* GLA:D page ------------------------------------------------------------- */
+.flyer-card { display: block; max-width: 380px; justify-self: center; background: #fff; border-radius: 18px; padding: 1rem; border: 1px solid var(--line); box-shadow: var(--shadow); text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
+.flyer-card:hover { transform: translateY(-4px) rotate(-.5deg); }
+.flyer-card img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
+.flyer-cta { display: flex; align-items: center; justify-content: center; gap: .5rem; margin-top: .9rem; padding: .7rem 1rem; border-radius: 999px; background: var(--brand-dark); color: #fff; font-weight: 700; font-size: .92rem; }
+.glad-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+@media (max-width: 1000px) { .glad-steps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .glad-steps { grid-template-columns: 1fr; } }
+.step-num { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--brand-dark); color: #fff; font-family: var(--font-head); font-weight: 600; font-size: 1.2rem; margin-bottom: 1rem; }
+.glad-note { color: var(--muted); max-width: 72ch; margin: 2rem auto 0; font-size: .95rem; }
+.glad-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; max-width: 980px; margin: 0 auto; }
+@media (max-width: 760px) { .glad-stats { grid-template-columns: 1fr; } }
+.gstat { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.8rem 1.2rem; text-align: center; box-shadow: 0 10px 24px -18px rgba(51,26,66,.5); }
+.gstat strong { display: block; font-family: var(--font-head); font-size: 1.9rem; color: var(--brand-dark); line-height: 1.2; }
+.gstat strong small { font-family: var(--font-body); font-size: .8rem; font-weight: 600; color: var(--muted); margin-left: .2rem; }
+.gstat span { display: block; margin-top: .5rem; font-weight: 600; color: var(--brand-ink); }

@@ -41,6 +41,10 @@ The first 6 items also appear on the Home page.
 
 > The logo and reception photo currently load from the old GoDaddy site's image server. Before cancelling GoDaddy Website Builder, download them, save them into `assets/img/` and `media/images/`, and update the URLs in `build_pages.py`/the HTML and in `media/media.js`.
 
+## Downloads
+
+Files people can download live in `downloads/` (currently the GLA:D® Australia flyer, linked from the GLA:D page). To update the flyer, replace `downloads/GLAD-Australia-flyer.pdf` with a file of the same name.
+
 ## Contact form
 
 By default, the form opens the visitor's email app with their message filled in. To get submissions straight to your inbox instead:
