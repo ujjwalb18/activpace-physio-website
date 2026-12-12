@@ -54,6 +54,33 @@
     });
   });
 
+  // Opening hours: highlight today and show "Open now" using Adelaide time
+  (function () {
+    var lists = document.querySelectorAll(".hours");
+    if (!lists.length) return;
+    var now;
+    try {
+      var parts = new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Adelaide", weekday: "long", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
+      var get = function (t) { return (parts.find(function (p) { return p.type === t; }) || {}).value; };
+      var days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+      now = { day: days.indexOf(get("weekday")), mins: (+get("hour") % 24) * 60 + +get("minute") };
+    } catch (e) { return; }
+    if (now.day < 0) return;
+    var toMins = function (t) { var a = t.split(":"); return +a[0] * 60 + +a[1]; };
+    lists.forEach(function (ul) {
+      var li = ul.querySelector('[data-day="' + now.day + '"]');
+      var msg = ul.nextElementSibling;
+      if (!li || !msg) return;
+      li.classList.add("today");
+      var o = li.dataset.open, c = li.dataset.close;
+      if (o && now.mins >= toMins(o) && now.mins < toMins(c)) {
+        msg.className = "open-now is-open"; msg.textContent = "Open now · closes " + li.lastChild.textContent.split("–")[1].trim();
+      } else {
+        msg.className = "open-now is-closed"; msg.textContent = "Closed now";
+      }
+    });
+  })();
+
   // Scroll reveal
   var els = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {

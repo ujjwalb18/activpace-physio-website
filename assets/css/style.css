@@ -360,3 +360,21 @@ p { margin: 0 0 1em; }
 .footer-map iframe { width: 100%; height: 100%; border: 0; }
 .big-map { border-radius: calc(var(--radius) + 6px); overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line); height: clamp(340px, 55vh, 520px); }
 .big-map iframe { width: 100%; height: 100%; border: 0; }
+
+/* Opening hours ---------------------------------------------------------- */
+.hours { list-style: none; padding: 0; margin: .4rem 0 0; display: grid; gap: .25rem; font-size: .95rem; }
+.hours li { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem .6rem; border-radius: 8px; }
+.hours li.today { font-weight: 700; }
+.hours-contact { max-width: 340px; }
+.hours-contact li:nth-child(odd) { background: var(--cream); }
+.hours-contact li.today { background: #f3e9f6; color: var(--brand-dark); }
+.hours-footer { font-size: .9rem; }
+.hours-footer li { padding: .15rem 0; color: #d9c8e0; }
+.hours-footer li.today { color: #fff; }
+.open-now { margin: .6rem 0 0; font-size: .88rem; font-weight: 700; display: flex; align-items: center; gap: .45rem; }
+.open-now:empty { display: none; }
+.open-now::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.open-now.is-open { color: #3c9a4a; }
+.open-now.is-closed { color: #c0563f; }
+.site-footer .open-now.is-open { color: #8fd39a; }
+.site-footer .open-now.is-closed { color: #f0a38f; }

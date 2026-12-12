@@ -64,7 +64,7 @@ def head(title, desc, path):
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <script type="application/ld+json">
-{{"@context":"https://schema.org","@type":"Physiotherapy","name":"ActivPace Physiotherapy","url":"{DOMAIN}","telephone":"+61 8 7082 3633","email":"reception@activpacephysio.com.au","address":{{"@type":"PostalAddress","streetAddress":"182 Glynburn Road","addressLocality":"Tranmere","addressRegion":"SA","postalCode":"5073","addressCountry":"AU"}},"sameAs":["https://www.instagram.com/activpacephysiotherapy"]}}
+{{"@context":"https://schema.org","@type":"Physiotherapy","name":"ActivPace Physiotherapy","url":"{DOMAIN}","telephone":"+61 8 7082 3633","email":"reception@activpacephysio.com.au","address":{{"@type":"PostalAddress","streetAddress":"182 Glynburn Road","addressLocality":"Tranmere","addressRegion":"SA","postalCode":"5073","addressCountry":"AU"}},"openingHours":["Mo-Th 09:00-19:00","Fr-Sa 10:00-15:00"],"sameAs":["https://www.instagram.com/activpacephysiotherapy"]}}
 </script>
 </head>
 <body>
@@ -111,6 +111,26 @@ def header(active):
 '''
 
 
+# Clinic opening hours (from the Google Business listing). Edit here, then rebuild.
+# (day, hours text, open "HH:MM" 24h or None, close "HH:MM")
+HOURS = [
+    ("Monday", "9:00 am – 7:00 pm", "09:00", "19:00"),
+    ("Tuesday", "9:00 am – 7:00 pm", "09:00", "19:00"),
+    ("Wednesday", "9:00 am – 7:00 pm", "09:00", "19:00"),
+    ("Thursday", "9:00 am – 7:00 pm", "09:00", "19:00"),
+    ("Friday", "10:00 am – 3:00 pm", "10:00", "15:00"),
+    ("Saturday", "10:00 am – 3:00 pm", "10:00", "15:00"),
+    ("Sunday", "Closed", None, None),
+]
+
+
+def hours_list(cls):
+    rows = "".join(
+        f'<li data-day="{i}" data-open="{o or ""}" data-close="{c or ""}"><span>{d}</span><span>{t}</span></li>'
+        for i, (d, t, o, c) in enumerate(HOURS))
+    return f'<ul class="hours {cls}">{rows}</ul><p class="open-now" aria-live="polite"></p>'
+
+
 FOOT = f'''</main>
 <footer class="site-footer">
   <div class="container">
@@ -145,6 +165,8 @@ FOOT = f'''</main>
           <li><a data-email href="mailto:reception@activpacephysio.com.au">reception@activpacephysio.com.au</a></li>
           <li><a data-book href="#">Book online</a></li>
         </ul>
+        <h4 style="margin-top:1.8rem">Opening hours</h4>
+        {hours_list("hours-footer")}
       </div>
     </div>
     <div class="footer-bottom">
@@ -679,7 +701,7 @@ page("contact.html",
         <li><span class="icon">{I["phone"]}</span><div><strong>Phone</strong><a data-phone href="tel:0870823633">08 7082 3633</a></div></li>
         <li><span class="icon">{I["fax"]}</span><div><strong>Fax</strong>08 7123 2981</div></li>
         <li><span class="icon">{I["mail"]}</span><div><strong>Email</strong><a data-email href="mailto:reception@activpacephysio.com.au">reception@activpacephysio.com.au</a></div></li>
-        <li><span class="icon">{I["cal"]}</span><div><strong>Opening hours</strong>See live availability when you <a data-book href="#">book online</a>, or call us.</div></li>
+        <li><span class="icon">{I["cal"]}</span><div><strong>Opening hours</strong>{hours_list("hours-contact")}</div></li>
       </ul>
     </div>
     <form class="form reveal" data-contact novalidate>
