@@ -3,6 +3,26 @@ import hashlib
 import pathlib
 
 OUT = pathlib.Path(__file__).parent  # run: python3 build_pages.py
+
+
+def _site_version():
+    h = hashlib.md5()
+    files = [OUT / "build_pages.py"] + sorted((OUT / "assets").rglob("*")) + sorted((OUT / "media").rglob("*"))
+    for f in files:
+        if f.is_file():
+            h.update(f.name.encode()); h.update(f.read_bytes())
+    return h.hexdigest()[:10]
+
+
+SITE_VERSION = _site_version()
+
+# Runs first on every page: if a newer version of the site has been published,
+# reload once with a fresh address so the browser can't show an old cached copy.
+FRESH_JS = ("<script>(function(){var V='" + SITE_VERSION + "';try{var u=new URL(location.href);"
+            "if(u.searchParams.has('fresh')){u.searchParams.delete('fresh');history.replaceState(null,'',u.pathname+u.search+u.hash);}"
+            "fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){"
+            "if(!d.v||d.v===V)return;var k='ap-fresh-'+d.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}"
+            "var n=new URL(location.href);n.searchParams.set('fresh',d.v);location.replace(n.toString());}).catch(function(){});}catch(e){}})();</script>")
 LOGO = "assets/img/logo.png"
 LOGO_WHITE = "assets/img/logo-white.png"
 DOMAIN = "https://activpacephysio.com.au"
@@ -50,6 +70,7 @@ def head(title, desc, path):
 <html lang="en-AU">
 <head>
 <meta charset="utf-8">
+{FRESH_JS}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
@@ -797,4 +818,5 @@ page("404.html", "Page not found | ActivPace Physiotherapy", "Page not found.", 
   </div>
 </section>
 ''')
-print("ok")
+(OUT / "version.json").write_text('{"v":"' + SITE_VERSION + '"}\n')
+print("ok", SITE_VERSION)

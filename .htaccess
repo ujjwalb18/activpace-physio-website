@@ -29,3 +29,10 @@ ErrorDocument 404 /404.html
 
 AddType video/mp4 .mp4
 AddType video/webm .webm
+
+# Always check for the latest pages (CSS/JS/images are versioned, so they can cache)
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|json)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
