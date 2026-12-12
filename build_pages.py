@@ -1,0 +1,493 @@
+"""Generates the static HTML pages for the Activpace site (shared header/footer)."""
+import pathlib
+
+OUT = pathlib.Path(__file__).parent  # run: python3 build_pages.py
+LOGO = "https://img1.wsimg.com/isteam/ip/0b987574-a616-498d-b56b-0c673b8038a7/blob-279f769.png/:/rs=h:200,cg:true,m/qt=q:95"
+DOMAIN = "https://activpacephysio.com.au"
+
+I = {
+ "plan": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 4h6M9 2h6v4H9z"/><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 12l2 2 4-4M9 18h6"/></svg>',
+ "hands": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg>',
+ "team": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg>',
+ "clinic": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M12 10v6M9 13h6"/></svg>',
+ "growth": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>',
+ "card": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>',
+ "pin": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+ "phone": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
+ "mail": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>',
+ "fax": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>',
+ "cal": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+ "ig": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+}
+
+NAV = [("index.html", "Home"), ("about.html", "About Us"), ("services.html", "Services"),
+       ("gallery.html", "Gallery"), ("contact.html", "Contact Us")]
+
+
+def head(title, desc, path):
+    return f'''<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{DOMAIN}/{'' if path == 'index.html' else path}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://i.vimeocdn.com/video/2119173450-f0686246349c2e0b58fa21da46d09c11f8756cf63c6e52fab0639091ffc2493d-d_1280x720">
+<meta name="theme-color" content="#6d3f80">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{{"@context":"https://schema.org","@type":"Physiotherapy","name":"Activpace Physiotherapy","url":"{DOMAIN}","telephone":"+61 8 7082 3633","email":"reception@activpacephysio.com.au","address":{{"@type":"PostalAddress","streetAddress":"182 Glynburn Road","addressLocality":"Tranmere","addressRegion":"SA","postalCode":"5073","addressCountry":"AU"}},"sameAs":["https://www.instagram.com/activpacephysiotherapy"]}}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+'''
+
+
+def header(active):
+    links = "\n      ".join(
+        f'<a href="{h}"{" aria-current=\"page\"" if h == active else ""}>{t}</a>' for h, t in NAV)
+    return f'''<div class="topbar">
+  <div class="container">
+    <span>All health funds accepted · No referral needed</span>
+    <span><a data-phone href="tel:0870823633">08 7082 3633</a> · 182 Glynburn Rd, Tranmere</span>
+  </div>
+</div>
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="index.html" aria-label="Activpace Physiotherapy home">
+      <img src="{LOGO}" alt="Activpace Physiotherapy logo" width="56" height="56">
+      <span>Activpace<small>Physiotherapy</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      {links}
+      <a class="btn btn-primary" data-book href="#">Book online</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+'''
+
+
+FOOT = f'''</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="index.html" style="color:#fff">
+          <img src="{LOGO}" alt="" width="56" height="56">
+          <span style="color:#fff">Activpace<small style="color:#cdb8d6">Physiotherapy</small></span>
+        </a>
+        <p style="margin-top:1rem">Personalised physiotherapy, hands-on treatment and guided rehabilitation in Tranmere, Adelaide.</p>
+        <div class="social"><a data-instagram href="#" aria-label="Instagram">{I["ig"]}</a></div>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>{"".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV)}</ul>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <ul>
+          <li>182 Glynburn Road<br>Tranmere SA 5073</li>
+          <li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=182+Glynburn+Road+Tranmere+SA" target="_blank" rel="noopener">Get directions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a data-phone href="tel:0870823633">08 7082 3633</a></li>
+          <li>Fax 08 7123 2981</li>
+          <li><a data-email href="mailto:reception@activpacephysio.com.au">reception@activpacephysio.com.au</a></li>
+          <li><a data-book href="#">Book online</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Activpace Physiotherapy. All rights reserved.</span>
+      <span>All health funds accepted · No referral needed</span>
+    </div>
+  </div>
+</footer>
+<a class="btn btn-primary mobile-book" data-book href="#">{I["cal"].replace('<svg', '<svg width="18" height="18"')} Book an appointment</a>
+<div class="cookie" role="region" aria-label="Cookie notice">
+  <p>This website uses cookies to understand site traffic and improve your experience.</p>
+  <button class="btn btn-primary" type="button">Accept</button>
+</div>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/main.js"></script>
+'''
+
+
+def page(path, title, desc, body, extra_js=""):
+    html = head(title, desc, path) + header(path) + body + FOOT + extra_js + "</body>\n</html>\n"
+    (OUT / path).write_text(html, encoding="utf-8")
+
+
+CTA = '''
+<section class="section">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div>
+        <h2>Ready to move better?</h2>
+        <p>Book online in under a minute, or call us and we'll find a time that suits.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-light" data-book href="#">Book an appointment</a>
+        <a class="btn btn-outline-light" data-phone data-keep href="tel:0870823633">Call 08 7082 3633</a>
+      </div>
+    </div>
+  </div>
+</section>
+'''
+
+GALLERY_JS = '<script src="media/media.js"></script>\n<script src="assets/js/gallery.js"></script>\n'
+
+# ---------------------------------------------------------------- HOME
+features = [
+ ("plan", "Personalised Care Plans", "Everybody is different. Your plan is tailored to your symptoms, lifestyle and goals, so your rehabilitation feels realistic and measurable."),
+ ("hands", "Hands-On Treatment + Guided Rehab", "We combine hands-on treatment with practical exercise rehabilitation to reduce pain, restore movement and build lasting strength."),
+ ("team", "Friendly, Supportive Team", "Warm, approachable care from a team that listens to your needs and guides you step by step, so your rehab feels simple and achievable."),
+ ("clinic", "Modern, Comfortable Clinic", "A welcoming clinic with private treatment areas and a calm environment to help you focus on your recovery."),
+ ("growth", "Long-Term Results", "We don't just treat the problem. By addressing contributing factors and building better movement habits, we help stop it coming back."),
+ ("card", "Easy Claims & Flexible Appointments", "On-the-spot health fund claiming (where available) and flexible appointment times that fit around your week."),
+]
+cards = "\n".join(f'''      <article class="card reveal">
+        <div class="icon">{I[ic]}</div>
+        <h3>{t}</h3>
+        <p>{d}</p>
+      </article>''' for ic, t, d in features)
+
+page("index.html",
+ "Activpace Physiotherapy | Physio in Tranmere, Adelaide",
+ "Personalised physiotherapy, hands-on treatment and guided rehabilitation at Activpace Physiotherapy, 182 Glynburn Road, Tranmere SA. All health funds accepted, no referral needed.",
+ f'''
+<section class="hero">
+  <div class="hero-media" aria-hidden="true">
+    <iframe src="https://player.vimeo.com/video/1163108605?background=1&amp;autoplay=1&amp;loop=1&amp;muted=1&amp;dnt=1" allow="autoplay; fullscreen" tabindex="-1" title="Background video"></iframe>
+  </div>
+  <div class="container">
+    <span class="eyebrow">Physiotherapy in Tranmere, Adelaide</span>
+    <h1>Your road to recovery starts here.</h1>
+    <p>We help you move better, feel stronger and get back to what you love, with personalised physiotherapy, hands-on treatment and guided rehabilitation.</p>
+    <div class="btn-row">
+      <a class="btn btn-light" data-book href="#">Book an appointment</a>
+      <a class="btn btn-outline-light" href="contact.html">Request a call back</a>
+    </div>
+    <div class="hero-badges">
+      <span class="badge">All health funds accepted</span>
+      <span class="badge">No referral needed</span>
+      <span class="badge">On-the-spot claiming</span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid grid-2">
+    <div class="reveal">
+      <span class="eyebrow">Road to recovery</span>
+      <h2>Top-notch physiotherapy, right here.</h2>
+      <p class="lead">At our clinic we offer hands-on treatment and guided rehabilitation, building clear plans that deliver lasting results.</p>
+      <ul class="check-list">
+        <li>Thorough assessment and a clear explanation of what's going on</li>
+        <li>Treatment built around your goals, whether that's sport, work or everyday life</li>
+        <li>Practical exercises you can keep doing between appointments</li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn btn-primary" data-book href="#">Book an appointment</a>
+        <a class="btn btn-outline" href="services.html">Our services</a>
+      </div>
+    </div>
+    <div class="media-frame reveal">
+      <img src="https://img1.wsimg.com/isteam/ip/0b987574-a616-498d-b56b-0c673b8038a7/APP.jpg/:/rs=w:1200,m" alt="Activpace Physiotherapy reception area" loading="lazy">
+      <span class="tag">182 Glynburn Rd, Tranmere</span>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Why Activpace</span>
+      <h2>Physiotherapy, made personal.</h2>
+    </div>
+    <div class="grid grid-3">
+{cards}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid grid-2">
+    <div class="profile-card reveal">
+      <div class="profile-avatar">RK</div>
+      <h3 style="font-size:1.7rem">Ravi Kataria</h3>
+      <p class="role">Clinic Director &amp; Senior Physiotherapist</p>
+      <p>With over 16 years of hands-on clinical experience, Ravi brings calm confidence, practical advice and genuine care to every appointment.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" data-book href="#">Book with Ravi</a>
+        <a class="btn btn-outline" href="about.html">Meet Ravi</a>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="stats">
+        <div class="stat"><strong>16+</strong><span>years of clinical experience</span></div>
+        <div class="stat"><strong>All</strong><span>health funds accepted</span></div>
+        <div class="stat"><strong>No</strong><span>referral needed</span></div>
+        <div class="stat"><strong>GLA:D</strong><span>hip &amp; knee OA program</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-sage">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Gallery</span>
+      <h2>Take a look inside</h2>
+      <p class="lead">Photos and videos from the clinic, our classes and the exercises we use in rehab.</p>
+    </div>
+    <div class="gallery-grid" data-gallery data-limit="6"></div>
+    <div class="center" style="margin-top:2rem"><a class="btn btn-outline" href="gallery.html">View full gallery</a></div>
+  </div>
+</section>
+{CTA}''', GALLERY_JS)
+
+# ---------------------------------------------------------------- ABOUT
+training = ["Trigger point dry needling", "Advanced neuromuscular dry needling", "The McKenzie Method",
+            "Headache management (Dean Watson)", "Shoulder rehabilitation", "Maitland mobilisation concept",
+            "The Mulligan Concept", "Hands-on manual therapy", "GLA:D exercise program"]
+page("about.html",
+ "About Us | Ravi Kataria, Activpace Physiotherapy",
+ "Meet Ravi Kataria, Clinic Director and Senior Physiotherapist at Activpace Physiotherapy in Tranmere, Adelaide, with over 16 years of clinical experience.",
+ f'''
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Meet our founder and director</span>
+    <h1>Ravi Kataria</h1>
+    <p>Clinic Director and Senior Physiotherapist at Activpace Physiotherapy.</p>
+    <div class="btn-row"><a class="btn btn-light" data-book href="#">Book an appointment with Ravi</a></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid grid-2" style="align-items:start">
+    <div class="reveal">
+      <span class="eyebrow">About Ravi</span>
+      <h2>Calm confidence and genuine care.</h2>
+      <p class="lead">With over 16 years of hands-on clinical experience, Ravi brings calm confidence, practical advice and genuine care to every appointment.</p>
+      <p>Known for his clear communication and patient-first approach, Ravi helps people understand what is happening in their body, what needs to change, and how to move forward with confidence.</p>
+    </div>
+    <div class="profile-card reveal">
+      <div class="profile-avatar">RK</div>
+      <h3>Qualifications &amp; advanced training</h3>
+      <p>Ravi holds a <strong>Master of Physiotherapy in Sports Rehabilitation</strong> and has completed advanced training in:</p>
+      <ul class="check-list">{"".join(f"<li>{t}</li>" for t in training)}</ul>
+      <p style="margin:0;color:var(--muted)">This allows him to combine thorough assessment, targeted treatment and progressive rehabilitation to support meaningful, lasting outcomes.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">How Ravi can help</span>
+      <h2>Treatment that fits you.</h2>
+    </div>
+    <div class="grid grid-3">
+      <article class="card reveal"><div class="icon">{I["hands"]}</div><h3>Hands-on &amp; manual therapy</h3><p>Skilled assessment and hands-on treatment techniques to ease discomfort, improve movement and support recovery.</p></article>
+      <article class="card reveal"><div class="icon">{I["growth"]}</div><h3>Exercise rehabilitation</h3><p>Personalised programs to build strength, mobility, balance and confidence, with clear progressions that match your goals and ability.</p></article>
+      <article class="card reveal"><div class="icon">{I["team"]}</div><h3>Group exercise classes</h3><p>Supportive, structured classes that help you stay active, improve movement and build consistency in a welcoming clinic environment.</p></article>
+      <article class="card reveal"><div class="icon">{I["clinic"]}</div><h3>GLA:D group classes</h3><p>Evidence-informed group sessions for people living with hip or knee osteoarthritis, focusing on education, strength, function and long-term self-management.</p></article>
+      <article class="card reveal"><div class="icon">{I["plan"]}</div><h3>Education &amp; self-management</h3><p>Understand your condition, treatment options and movement strategies, plus practical steps to take between appointments.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid grid-2" style="align-items:start">
+    <div class="reveal">
+      <span class="eyebrow">How Ravi works</span>
+      <h2>Simple, structured, tailored.</h2>
+      <p>Ravi's approach is tailored to the person in front of him. He takes time to listen, assess carefully, and explain things in a way that feels clear and manageable.</p>
+      <p>Each treatment plan is built around your goals, whether that means returning to sport, staying active at work, managing pain, improving balance or moving comfortably again.</p>
+      <p>Patients often appreciate Ravi's calm, reassuring manner and his focus on practical steps they can use between appointments. His goal is to make recovery feel achievable, sustainable and empowering, not overwhelming.</p>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Leadership</span>
+      <h2>Patient-first, evidence-based.</h2>
+      <p>As Clinic Director, Ravi combines strategic leadership with a patient-first approach to physiotherapy. He is committed to creating a welcoming, empathetic and supportive experience, while ensuring every client receives the highest standard of evidence-based care.</p>
+      <p>His leadership reflects the same values he brings to every consultation: careful listening, thorough assessment, honest guidance, and management plans tailored to each person's needs, functional level and recovery goals.</p>
+      <p>Outside of work, Ravi enjoys recharging in nature with his family, walking his dogs, and bringing his creativity to life through carpentry projects.</p>
+    </div>
+  </div>
+</section>
+{CTA}''')
+
+# ---------------------------------------------------------------- SERVICES
+services = [
+ ("Hands-on &amp; manual therapy", "Joint mobilisation and manipulation, soft tissue work and other hands-on techniques (including Maitland and Mulligan approaches) to ease pain and restore movement."),
+ ("Dry needling", "Trigger point and advanced neuromuscular dry needling to release muscle tension and reduce pain, used alongside exercise and manual therapy."),
+ ("Exercise rehabilitation", "Personalised, progressive exercise programs to rebuild strength, mobility, balance and confidence after injury, surgery or a flare-up."),
+ ("Sports injury rehabilitation", "Assessment, treatment and a staged return-to-sport plan, drawing on a Master of Physiotherapy in Sports Rehabilitation."),
+ ("Back &amp; neck pain", "Including the McKenzie Method, a structured approach to assessing and self-managing spinal pain."),
+ ("Headache management", "Assessment and treatment of headaches from the neck, using the Dean Watson approach."),
+ ("Shoulder rehabilitation", "Targeted rehab for shoulder pain, stiffness, rotator cuff problems and post-operative recovery."),
+ ("GLA:D for hip &amp; knee osteoarthritis", "An evidence-informed group program of education and exercise to reduce pain and improve function and long-term self-management."),
+ ("Group exercise classes", "Supportive, structured classes to help you stay active, move better and stay consistent."),
+ ("Education &amp; self-management", "Clear explanations of your condition and practical strategies, so you stay in control between appointments."),
+]
+svc = "\n".join(f'''      <article class="service reveal"><span class="num">{i:02d}</span><div><h3>{t}</h3><p>{d}</p></div></article>'''
+               for i, (t, d) in enumerate(services, 1))
+conditions = ["Lower back pain", "Neck pain", "Headaches", "Shoulder pain", "Knee pain", "Hip pain",
+              "Osteoarthritis", "Sports injuries", "Sprains &amp; strains", "Post-surgery rehab",
+              "Balance &amp; falls", "Work-related injuries"]
+page("services.html",
+ "Physiotherapy Services | Activpace Physiotherapy, Tranmere",
+ "Explore physiotherapy services at Activpace: manual therapy, dry needling, exercise rehabilitation, sports injuries, headaches, shoulder rehab and GLA:D classes.",
+ f'''
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Our services</span>
+    <h1>Physiotherapy that gets you moving.</h1>
+    <p>Hands-on treatment and guided rehabilitation, tailored to your symptoms, lifestyle and goals.</p>
+    <div class="btn-row"><a class="btn btn-light" data-book href="#">Book an appointment</a></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))">
+{svc}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container grid grid-2">
+    <div class="reveal">
+      <span class="eyebrow">What we help with</span>
+      <h2>Common conditions we treat</h2>
+      <p class="lead">Not sure if physio is right for you? Give us a call and we'll talk it through.</p>
+      <div class="btn-row"><a class="btn btn-outline" data-phone data-keep href="tel:0870823633">Call 08 7082 3633</a></div>
+    </div>
+    <ul class="pill-list reveal">{"".join(f"<li>{c}</li>" for c in conditions)}</ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Your first visit</span>
+      <h2>What to expect</h2>
+    </div>
+    <div class="grid grid-3">
+      <article class="card reveal"><div class="icon">{I["cal"]}</div><h3>1. Book online</h3><p>Choose a time that suits you. No referral needed, and all health funds are accepted.</p></article>
+      <article class="card reveal"><div class="icon">{I["plan"]}</div><h3>2. Assessment</h3><p>We listen to your story, assess carefully and explain what's going on in plain language.</p></article>
+      <article class="card reveal"><div class="icon">{I["growth"]}</div><h3>3. Your plan</h3><p>Hands-on treatment plus a clear, practical plan and exercises to keep you progressing.</p></article>
+    </div>
+  </div>
+</section>
+{CTA}''')
+
+# ---------------------------------------------------------------- GALLERY
+page("gallery.html",
+ "Gallery | Activpace Physiotherapy",
+ "Photos and videos from Activpace Physiotherapy in Tranmere: our clinic, classes and rehabilitation exercises.",
+ '''
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Gallery</span>
+    <h1>Photos &amp; videos</h1>
+    <p>Have a look around the clinic, our classes and the exercises we use in rehab.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="filters" id="gallery-filters" role="group" aria-label="Filter gallery">
+      <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter-btn" data-filter="photos" aria-pressed="false">Photos</button>
+      <button class="filter-btn" data-filter="videos" aria-pressed="false">Videos</button>
+    </div>
+    <div class="gallery-grid" data-gallery data-filters="#gallery-filters"></div>
+  </div>
+</section>
+''' + CTA, GALLERY_JS)
+
+# ---------------------------------------------------------------- CONTACT
+page("contact.html",
+ "Contact Us | Activpace Physiotherapy, Tranmere SA",
+ "Contact Activpace Physiotherapy at 182 Glynburn Road, Tranmere SA. Call 08 7082 3633, email reception@activpacephysio.com.au or book online.",
+ f'''
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Contact us</span>
+    <h1>Need physio? Book an appointment today.</h1>
+    <p>Book online, give us a call, or drop us a line and we'll get back to you.</p>
+    <div class="btn-row"><a class="btn btn-light" data-book href="#">Book an appointment</a></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact-grid">
+    <div class="reveal">
+      <h2>Better yet, see us in person!</h2>
+      <p class="lead">We love our patients, so feel free to visit during normal business hours.</p>
+      <ul class="info-list" style="margin-top:2rem">
+        <li><span class="icon">{I["pin"]}</span><div><strong>Address</strong>182 Glynburn Road, Tranmere SA 5073<br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=182+Glynburn+Road+Tranmere+SA" target="_blank" rel="noopener">Get directions →</a></div></li>
+        <li><span class="icon">{I["phone"]}</span><div><strong>Phone</strong><a data-phone href="tel:0870823633">08 7082 3633</a></div></li>
+        <li><span class="icon">{I["fax"]}</span><div><strong>Fax</strong>08 7123 2981</div></li>
+        <li><span class="icon">{I["mail"]}</span><div><strong>Email</strong><a data-email href="mailto:reception@activpacephysio.com.au">reception@activpacephysio.com.au</a></div></li>
+        <li><span class="icon">{I["cal"]}</span><div><strong>Opening hours</strong>See live availability when you <a data-book href="#">book online</a>, or call us.</div></li>
+      </ul>
+      <div class="map">
+        <iframe src="https://maps.google.com/maps?q=182%20Glynburn%20Road%2C%20Tranmere%20SA%205073&amp;z=15&amp;output=embed" loading="lazy" title="Map showing Activpace Physiotherapy, 182 Glynburn Road, Tranmere" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+    <form class="form reveal" data-contact novalidate>
+      <h2 style="font-size:1.8rem">Drop us a line!</h2>
+      <p style="color:var(--muted)">Request a call back and we'll be in touch.</p>
+      <div class="row-2">
+        <div><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
+        <div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+      </div>
+      <label for="email">Email *</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <label for="reason">How can we help?</label>
+      <select id="reason" name="reason">
+        <option>General enquiry</option>
+        <option>Request a call back</option>
+        <option>GLA:D / group classes</option>
+        <option>Health fund question</option>
+      </select>
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="5"></textarea>
+      <div class="hp" aria-hidden="true"><label>Leave blank <input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn btn-primary" type="submit">Send</button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+''')
+
+# ---------------------------------------------------------------- 404
+page("404.html", "Page not found | Activpace Physiotherapy", "Page not found.", '''
+<section class="page-hero" style="padding:7rem 0">
+  <div class="container">
+    <span class="eyebrow">404</span>
+    <h1>We couldn't find that page.</h1>
+    <p>It may have moved. Try the homepage, or book an appointment directly.</p>
+    <div class="btn-row"><a class="btn btn-light" href="index.html">Go home</a><a class="btn btn-outline-light" data-book href="#">Book online</a></div>
+  </div>
+</section>
+''')
+print("ok")
