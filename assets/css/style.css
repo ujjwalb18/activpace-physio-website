@@ -402,3 +402,11 @@ p { margin: 0 0 1em; }
   .nav { visibility: hidden; transition: transform .3s ease, visibility 0s linear .3s; }
   .nav.open { visibility: visible; transition: transform .3s ease, visibility 0s; }
 }
+
+/* Home hero: lighter tint so the video shows, stronger text for readability */
+.hero::after { background: linear-gradient(100deg, rgba(51,26,66,.62) 0%, rgba(51,26,66,.34) 45%, rgba(51,26,66,.06) 80%); }
+.hero h1, .hero p, .hero .eyebrow { text-shadow: 0 2px 14px rgba(30,12,40,.55), 0 1px 3px rgba(30,12,40,.45); }
+.hero p, .hero .eyebrow { color: #fff; }
+.hero .badge { background: rgba(51,26,66,.45); border-color: rgba(255,255,255,.45); backdrop-filter: blur(4px); }
+.hero .btn-outline-light { background: rgba(51,26,66,.3); backdrop-filter: blur(4px); }
+@media (max-width: 700px) { .hero::after { background: linear-gradient(180deg, rgba(51,26,66,.55), rgba(51,26,66,.4)); } }
