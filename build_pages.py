@@ -259,7 +259,7 @@ FUNDS_BLOCK = f'''
     <ul class="funds reveal">
         {fund_tiles()}
     </ul>
-    <p class="center funds-note"><strong>HCF More for Muscles provider.</strong> Don't see your fund? Walk in to get a free quote.<br><span class="funds-footnote">*A referral is required for Medicare and DVA patients.</span></p>
+    <p class="center funds-note"><strong>HCF More for Muscles provider.</strong> Don't see your fund? Walk in to get a free quote.<br><span class="funds-footnote">*An EPC referral is required for Medicare and DVA patients.</span></p>
   </div>
 </section>
 '''
